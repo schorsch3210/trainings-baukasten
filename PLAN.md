@@ -62,6 +62,14 @@ Jeder Schritt endet mit einem Test und einem Commit.
 8. **Veröffentlichen.** GitHub Pages einrichten und auf dem Handy testen.
    Vorher prüfen: kein Schlüssel und keine private E-Mail-Adresse im Verlauf.
 
+## Später testen (durch den Nutzer)
+
+- [ ] **Kickr mit Watt-Training:** Stellt er die Watt bei jedem Block von selbst ein?
+- [ ] **Kickr mit Puls-Training:** Wie verhält er sich ohne Wattziel?
+- [ ] **Beispieltraining (21 min) auf dem ROAM:** Stimmen Stufen, Wiederholungen und Trittfrequenz?
+
+Spätestens vor Schritt 8 (Veröffentlichen) erledigen.
+
 ## Kohlenhydrate: Startwerte
 
 | Dauer | Richtwert |
