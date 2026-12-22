@@ -1,5 +1,6 @@
 import * as api from './api.js';
-import { TEST_MINUTES, checkSetup, rideSettings, testWorkout, tomorrow } from './workout.js';
+import { toEvent, totalSeconds } from './model.js';
+import { TEST_WORKOUTS, checkSetup, rideSettings, tomorrow } from './workout.js';
 
 const KEY = 'intervals-key';
 const LAST = 'test-event-id';
@@ -77,14 +78,14 @@ $('test-form').addEventListener('submit', (e) => {
   e.preventDefault();
   run($('send'), 'test-message', async () => {
     const key = localStorage.getItem(KEY);
-    const target = new FormData($('test-form')).get('target');
-    if (target === 'POWER' && !ride.ftp) throw new Error('Trage zuerst deinen FTP in Intervals.icu ein und lade die Werte neu.');
-    if (target === 'HR' && !ride.lthr) throw new Error('Trage zuerst deinen Schwellenpuls in Intervals.icu ein und lade die Werte neu.');
+    const workout = TEST_WORKOUTS[new FormData($('test-form')).get('workout')];
+    if (workout.target === 'POWER' && !ride.ftp) throw new Error('Trage zuerst deinen FTP in Intervals.icu ein und lade die Werte neu.');
+    if (workout.target === 'HR' && !ride.lthr) throw new Error('Trage zuerst deinen Schwellenpuls in Intervals.icu ein und lade die Werte neu.');
     show('test-message', 'Sende …');
-    const event = await api.createEvent(key, testWorkout($('date').value, target));
+    const event = await api.createEvent(key, toEvent(workout, $('date').value));
     localStorage.setItem(LAST, event.id);
     render();
-    if (event.moving_time !== TEST_MINUTES * 60) {
+    if (event.moving_time !== totalSeconds(workout)) {
       show('test-message', 'Gespeichert, aber Intervals.icu hat die Blöcke nicht wie erwartet erkannt. Bitte sieh dir das Training im Kalender an.', 'bad');
       return;
     }

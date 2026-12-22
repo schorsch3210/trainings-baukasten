@@ -1,6 +1,7 @@
 # Plan: Trainings-Baukasten für Intervals.icu und Wahoo
 
-Stand: 22.12.2026. Noch nichts gebaut.
+Stand: 22.12.2026. Schritt 1: Übertragung zum Wahoo klappt, Fahrt auf dem Kickr noch offen.
+Schritt 2: Trainingsmodell gebaut.
 
 ## Ziel
 
@@ -77,8 +78,7 @@ Das sind allgemeine Richtwerte und keine medizinische Beratung.
 
 Quelle für die Wahoo-Punkte ist das Intervals.icu-Forum, daher selbst testen.
 
-- **Per App erstellte Trainings:** Nicht bestätigt, dass sie genauso zu Wahoo gehen wie
-  von Hand erstellte. Deshalb kommt dieser Test zuerst.
+- **Per App erstellte Trainings:** Erledigt. Ein Testtraining kam laut Nutzer an.
 - **Training für heute:** Laut einem Nutzer kam es nicht an, für morgen schon.
 - **Rampen:** Werden von Wahoo offenbar nicht unterstützt. Die App baut sie als
   kleine Stufen.

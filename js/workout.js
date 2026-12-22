@@ -1,3 +1,5 @@
+import { ramp, repeat, step } from './model.js';
+
 // Reine Logik ohne Oberfläche, damit sie automatisch getestet werden kann.
 
 export function tomorrow(now = new Date()) {
@@ -24,26 +26,21 @@ export function checkSetup(athlete) {
   ];
 }
 
-export const TEST_MINUTES = 10;
+const easy = (warm, hard, rest) => [step(180, ...warm), repeat(2, step(60, ...hard), step(60, ...rest)), step(180, ...warm)];
 
-// Kurzes, lockeres Testtraining: 10 Minuten.
-export function testWorkout(date, target) {
-  const hr = target === 'HR';
-  const step = (min, power, pulse) => `- ${min}m ${hr ? `${pulse}% LTHR` : `${power}%`}`;
-  return {
-    category: 'WORKOUT',
-    type: 'Ride',
-    start_date_local: `${date}T00:00:00`,
-    name: hr ? 'App-Test Puls' : 'App-Test Watt',
-    target: hr ? 'HR' : 'POWER',
-    description: [
-      step(3, 50, '65-75'),
-      '',
-      '2x',
-      step(1, 75, '75-85'),
-      step(1, 55, '65-75'),
-      '',
-      step(3, 50, '65-75'),
-    ].join('\n'),
-  };
-}
+export const TEST_WORKOUTS = {
+  power: { name: 'App-Test Watt', target: 'POWER', unit: '%', blocks: easy([50], [75], [55]) },
+  hr: { name: 'App-Test Puls', target: 'HR', unit: '%', blocks: easy([65, 75], [75, 85], [65, 75]) },
+  // Enthält alles, was das Modell kann: Rampe, verschachtelte Wiederholung, Bereich, Trittfrequenz, Bezeichnung.
+  complex: {
+    name: 'App-Test Umfangreich',
+    target: 'POWER',
+    unit: '%',
+    blocks: [
+      ramp(300, 40, 70, { label: 'Einfahren' }),
+      repeat(2, repeat(3, step(30, 110), step(30, 50)), step(120, 50, 50, { label: 'Pause' })),
+      step(180, 75, 80, { cadence: { low: 85, high: 95 }, label: 'Tempo' }),
+      step(180, 45, 45, { label: 'Ausfahren' }),
+    ],
+  },
+};

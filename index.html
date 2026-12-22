@@ -40,14 +40,14 @@
 
     <section id="test" hidden>
       <h2>Testtraining senden</h2>
-      <p>10 Minuten, locker: 3 min Einfahren, 2-mal 1 min etwas stärker und 1 min leicht, 3 min Ausfahren.</p>
       <form id="test-form">
         <label for="date">Datum</label>
         <input id="date" type="date" required>
         <fieldset>
-          <legend>Steuerung</legend>
-          <label><input type="radio" name="target" value="POWER" checked> Watt</label>
-          <label><input type="radio" name="target" value="HR"> Puls</label>
+          <legend>Training</legend>
+          <label><input type="radio" name="workout" value="power" checked> Watt: 10 min, locker</label>
+          <label><input type="radio" name="workout" value="hr"> Puls: 10 min, locker</label>
+          <label><input type="radio" name="workout" value="complex"> Umfangreich: 21 min nach Watt, mit Stufen, kurzen Intervallen und Trittfrequenz</label>
         </fieldset>
         <div class="row">
           <button id="send">In den Kalender senden</button>
