@@ -37,6 +37,9 @@ async function request(key, path, { method = 'GET', body } = {}) {
 }
 
 export const getAthlete = (key) => request(key, '');
-export const createEvent = (key, event) => request(key, '/events?upsertOnUid=false', { method: 'POST', body: event });
+export const listEvents = (key, { oldest, newest }) => request(key, `/events?${new URLSearchParams({ oldest, newest, category: 'WORKOUT' })}`);
+// Gibt es schon einen Eintrag mit derselben uid, wird er geändert statt doppelt angelegt.
+export const createEvent = (key, event) => request(key, '/events?upsertOnUid=true', { method: 'POST', body: event });
+export const updateEvent = (key, id, event) => request(key, `/events/${encodeURIComponent(id)}`, { method: 'PUT', body: event });
 export const getEvent = (key, id) => request(key, `/events/${encodeURIComponent(id)}`);
 export const deleteEvent = (key, id) => request(key, `/events/${encodeURIComponent(id)}`, { method: 'DELETE' });

@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { START_WORKOUT, checkSetup, tomorrow } from '../js/workout.js';
+import { START_WORKOUT, checkSetup } from '../js/workout.js';
 import { totalSeconds, validate } from '../js/model.js';
 import { authHeader, errorText } from '../js/api.js';
+import { addDays, isoDate } from '../js/plan.js';
 
 test('morgen funktioniert über Monats- und Jahresende', () => {
-  assert.equal(tomorrow(new Date(2026, 11, 31, 23, 30)), '2027-01-01');
-  assert.equal(tomorrow(new Date(2028, 1, 28)), '2028-02-29');
+  assert.equal(isoDate(addDays(new Date(2026, 11, 31, 23, 30), 1)), '2027-01-01');
+  assert.equal(isoDate(addDays(new Date(2028, 1, 28), 1)), '2028-02-29');
 });
 
 test('Beispieltraining ist gültig', () => {

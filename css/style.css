@@ -125,3 +125,11 @@ details[open] summary { margin-bottom: .5rem; }
 #template-list .note { margin: .1rem 0 .5rem; }
 .variant { display: grid; text-align: left; }
 .variant span { color: var(--muted); font-weight: 400; font-size: .85rem; }
+
+/* --- Kalender --- */
+#linked:empty { display: none; }
+#calendar-list { list-style: none; margin: 0; padding: 0; }
+#calendar-list li { display: grid; gap: .6rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+#calendar-list .what .bad { color: var(--bad); }
+#calendar-message { margin: 0 0 .75rem; }
+.move { grid-template-columns: 1fr auto; }

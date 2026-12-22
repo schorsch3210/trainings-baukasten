@@ -2,7 +2,7 @@
 
 Stand: 22.12.2026. Schritt 1: Übertragung zum Wahoo klappt, Fahrt auf dem Kickr noch offen.
 Schritt 2: Trainingsmodell gebaut. Schritt 3: Baukasten gebaut.
-Schritt 4: Vorlagen gebaut.
+Schritt 4: Vorlagen gebaut. Schritt 5: Kalender gebaut, echter Test noch offen.
 
 ## Ziel
 
@@ -54,7 +54,9 @@ Jeder Schritt endet mit einem Test und einem Commit.
    *Fertig, wenn:* ein Training in wenigen Klicks steht.
 5. **Kalender.** Datum wählen, senden, geplantes Training ändern oder löschen.
    *Fertig, wenn:* nichts doppelt angelegt wird und Fehler verständlich gemeldet werden.
-6. **Bibliothek.** Eigene Trainings speichern und wiederverwenden. Bevorzugt in der
+6. **Bibliothek.** Selbst gebaute oder abgeänderte Trainings speichern und wiederverwenden.
+   Sie erscheinen unter „Vorlage wählen“ ganz oben als „Eigene Trainings“ und lassen sich laden,
+   ändern, unter neuem Namen speichern und löschen. Fertige Vorlagen bleiben unverändert. Bevorzugt in der
    Bibliothek von Intervals.icu, damit PC und Handy dieselben Trainings sehen.
    *Fertig, wenn:* ein am PC gespeichertes Training am Handy erscheint.
 7. **Kohlenhydrate.** Empfehlung pro Stunde, Gesamtmenge und Zeitplan, auf Wunsch auch
@@ -68,6 +70,7 @@ Jeder Schritt endet mit einem Test und einem Commit.
 - [ ] **Kickr mit Watt-Training:** Stellt er die Watt bei jedem Block von selbst ein?
 - [ ] **Kickr mit Puls-Training:** Wie verhält er sich ohne Wattziel?
 - [ ] **Beispieltraining (21 min) auf dem ROAM:** Stimmen Stufen, Wiederholungen und Trittfrequenz?
+- [ ] **Kalender mit echtem Konto:** Senden, ändern, verschieben und löschen. Kommt die Änderung auch auf dem ROAM an?
 
 Spätestens vor Schritt 8 (Veröffentlichen) erledigen.
 

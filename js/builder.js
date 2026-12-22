@@ -2,6 +2,7 @@
 import { h } from './dom.js';
 import * as edit from './edit.js';
 import { estimateLoad, ramp, repeat, step, totalSeconds, validate } from './model.js';
+import { newUid } from './plan.js';
 import { drawProfile } from './profile.js';
 import { TEMPLATES, buildTemplate } from './templates.js';
 import { START_WORKOUT } from './workout.js';
@@ -10,6 +11,7 @@ const DRAFT = 'draft';
 const $ = (id) => document.getElementById(id);
 const same = (a, b) => a.join('.') === b?.join('.');
 
+let onChange = () => {};
 let workout = loadDraft();
 let ride = null;
 let open = null; // Pfad des geöffneten Blocks
@@ -18,6 +20,16 @@ let lastKey = null;
 let profile = [];
 
 export const getWorkout = () => workout;
+
+export function loadWorkout(next, note) {
+  change(next, { path: null, note });
+}
+
+// Danach gilt das Training als neu, der bisherige Kalendereintrag bleibt unverändert.
+export function renewUid() {
+  workout = { ...workout, uid: newUid() };
+  localStorage.setItem(DRAFT, JSON.stringify(workout));
+}
 
 export function setRide(value) {
   ride = value;
@@ -28,9 +40,9 @@ function loadDraft() {
   try {
     const draft = JSON.parse(localStorage.getItem(DRAFT));
     validate(draft); // wirft einen Fehler, wenn der Aufbau nicht stimmt
-    return draft;
+    return { uid: newUid(), ...draft };
   } catch {
-    return structuredClone(START_WORKOUT);
+    return { ...structuredClone(START_WORKOUT), uid: newUid() };
   }
 }
 
@@ -209,7 +221,7 @@ function blockItem(block, path) {
 // --- Vorlagen ---------------------------------------------------------------
 
 function applyTemplate(template, variant) {
-  const next = buildTemplate(template, variant, { target: workout.target, unit: workout.unit, ftp: ride?.ftp });
+  const next = { ...buildTemplate(template, variant, { target: workout.target, unit: workout.unit, ftp: ride?.ftp }), uid: newUid() };
   const switched = next.target !== workout.target ? ' Sie wird nach % vom FTP gesteuert, weil der Puls für kurze Intervalle zu langsam reagiert.' : '';
   $('templates').open = false;
   change(next, { path: null, note: `Vorlage „${next.name}“ geladen.${switched} Mit „Rückgängig“ holst du das vorherige Training zurück.` });
@@ -285,6 +297,7 @@ function refresh() {
   if (!workout.blocks.length || needsFtp) profile = [];
   $('profile').classList.toggle('stale', errors.length > 0);
   drawChart();
+  onChange();
 }
 
 function drawChart() {
@@ -322,7 +335,9 @@ function segmentText(s) {
 
 // --- Start ------------------------------------------------------------------
 
-export function initBuilder() {
+export function initBuilder(changed) {
+  onChange = changed;
+  localStorage.setItem(DRAFT, JSON.stringify(workout)); // Kennung merken, auch ohne Änderung
   $('name').addEventListener('input', (e) => change({ ...workout, name: e.target.value }, { key: 'name' }));
   for (const button of document.querySelectorAll('[data-add]')) button.addEventListener('click', () => add(button.dataset.add));
   for (const input of document.querySelectorAll('[name=steering]')) {
@@ -342,7 +357,7 @@ export function initBuilder() {
     $('builder-note').textContent = '';
     render();
   });
-  $('new').addEventListener('click', () => change({ name: 'Neues Training', target: workout.target, unit: workout.unit, blocks: [] }, {
+  $('new').addEventListener('click', () => change({ uid: newUid(), name: 'Neues Training', target: workout.target, unit: workout.unit, blocks: [] }, {
     path: null, note: 'Leeres Training. Mit „Rückgängig“ holst du das vorherige zurück.',
   }));
   $('templates').addEventListener('toggle', () => { if ($('templates').open) renderTemplates(); });

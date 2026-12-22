@@ -77,15 +77,27 @@
 
     <section id="send-section" hidden>
       <h2>In den Kalender senden</h2>
+      <p id="linked" class="note"></p>
       <form id="send-form">
         <label for="date">Datum</label>
         <input id="date" type="date" required>
         <div class="row">
           <button id="send">Training senden</button>
-          <button id="delete" type="button" class="secondary" hidden>Zuletzt gesendetes löschen</button>
+          <button id="send-copy" class="secondary" hidden>Als neues Training senden</button>
         </div>
       </form>
       <p id="send-message" class="message" role="status"></p>
+    </section>
+
+    <section id="calendar" hidden>
+      <div class="head">
+        <h2>Geplante Trainings</h2>
+        <button id="calendar-refresh" type="button" class="small">Aktualisieren</button>
+      </div>
+      <p class="note">Hier stehen nur Trainings, die du mit dieser App gesendet hast.</p>
+      <p id="calendar-message" class="message" role="status"></p>
+      <ul id="calendar-list"></ul>
+      <p id="calendar-empty" class="note">Noch keine geplanten Trainings.</p>
     </section>
 
     <section id="connected" hidden>

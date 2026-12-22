@@ -2,12 +2,6 @@ import { ramp, repeat, step } from './model.js';
 
 // Reine Logik ohne Oberfläche, damit sie automatisch getestet werden kann.
 
-export function tomorrow(now = new Date()) {
-  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const pad = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
 export function rideSettings(athlete) {
   return (athlete.sportSettings ?? []).find((s) => s.types?.includes('Ride')) ?? null;
 }

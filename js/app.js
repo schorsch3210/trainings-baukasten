@@ -1,58 +1,29 @@
+// Start der App und Verbindung zu Intervals.icu.
 import * as api from './api.js';
-import { getWorkout, initBuilder, setRide } from './builder.js';
-import { toEvent, totalSeconds } from './model.js';
-import { checkSetup, rideSettings, tomorrow } from './workout.js';
+import { initBuilder, setRide } from './builder.js';
+import { initCalendar, refreshCalendar, setCalendarRide, updateSendArea } from './calendar.js';
+import { getKey, h, run, show } from './dom.js';
+import { checkSetup, rideSettings } from './workout.js';
 
-const KEY = 'intervals-key';
-const LAST = 'test-event-id'; // zuletzt gesendetes Training
 const $ = (id) => document.getElementById(id);
-let ride = null;
 
-function show(id, text, kind = '') {
-  $(id).textContent = text;
-  $(id).className = `message ${kind}`;
-}
-
-// Sperrt den Knopf, solange die Anfrage läuft, und zeigt Fehler verständlich an.
-async function run(button, messageId, action) {
-  button.disabled = true;
-  try {
-    await action();
-  } catch (e) {
-    show(messageId, e.message, 'bad');
-  } finally {
-    button.disabled = false;
-  }
-}
-
-function render() {
-  const connected = Boolean(ride);
-  $('login').hidden = connected;
-  $('connected').hidden = !connected;
-  $('send-section').hidden = !connected;
-  $('delete').hidden = !localStorage.getItem(LAST);
+function setConnection(ride) {
+  setRide(ride);
+  setCalendarRide(ride);
+  $('login').hidden = Boolean(ride);
+  for (const id of ['connected', 'send-section', 'calendar']) $(id).hidden = !ride;
 }
 
 async function connect(key) {
   show('login-message', 'Verbinde …');
   const athlete = await api.getAthlete(key);
-  localStorage.setItem(KEY, key);
-  ride = rideSettings(athlete) ?? {};
-  setRide(ride);
+  localStorage.setItem('intervals-key', key);
   const checks = checkSetup(athlete);
   if (checks.some((c) => !c.ok)) $('settings').open = true;
-  $('checks').replaceChildren(...checks.map((c) => {
-    const li = document.createElement('li');
-    li.className = c.ok ? 'ok' : 'missing';
-    const label = document.createElement('strong');
-    label.textContent = c.label;
-    const text = document.createElement('span');
-    text.textContent = c.text;
-    li.append(label, text);
-    return li;
-  }));
+  $('checks').replaceChildren(...checks.map((c) => h('li', { class: c.ok ? 'ok' : 'missing' }, h('strong', {}, c.label), h('span', {}, c.text))));
   show('login-message', '');
-  render();
+  setConnection(rideSettings(athlete) ?? {});
+  await refreshCalendar();
 }
 
 $('login-form').addEventListener('submit', (e) => {
@@ -66,66 +37,24 @@ $('login-form').addEventListener('submit', (e) => {
 });
 
 $('refresh').addEventListener('click', () => run($('refresh'), 'connected-message', async () => {
-  await connect(localStorage.getItem(KEY));
+  await connect(getKey());
   show('connected-message', 'Werte neu geladen.', 'good');
 }));
 
 $('logout').addEventListener('click', () => {
-  localStorage.removeItem(KEY);
-  ride = null;
-  setRide(null);
+  localStorage.removeItem('intervals-key');
   show('connected-message', '');
   show('send-message', '');
-  render();
+  show('calendar-message', '');
+  setConnection(null);
 });
 
-$('send-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  run($('send'), 'send-message', async () => {
-    const key = localStorage.getItem(KEY);
-    const workout = getWorkout();
-    if (workout.target === 'POWER' && !ride.ftp) throw new Error('Trage zuerst deinen FTP in Intervals.icu ein und lade die Werte neu.');
-    if (workout.target === 'HR' && !ride.lthr) throw new Error('Trage zuerst deinen Schwellenpuls in Intervals.icu ein und lade die Werte neu.');
-    show('send-message', 'Sende …');
-    const event = await api.createEvent(key, toEvent(workout, $('date').value));
-    localStorage.setItem(LAST, event.id);
-    render();
-    if (event.moving_time !== totalSeconds(workout)) {
-      show('send-message', 'Gespeichert, aber Intervals.icu hat die Blöcke nicht wie erwartet erkannt. Bitte sieh dir das Training im Kalender an.', 'bad');
-      return;
-    }
-    show('send-message', 'In Intervals.icu gespeichert. Prüfe die Weitergabe an Wahoo …');
-    await new Promise((r) => setTimeout(r, 8000));
-    let saved;
-    try {
-      saved = await api.getEvent(key, event.id);
-    } catch {
-      show('send-message', 'In Intervals.icu gespeichert. Ob es an Wahoo weitergegeben wurde, konnte nicht geprüft werden.', 'bad');
-      return;
-    }
-    const errors = [saved.push_errors ?? []].flat();
-    if (errors.length) {
-      const text = errors.map((x) => [x.service, x.message].filter(Boolean).join(': ')).join(' / ');
-      show('send-message', `In Intervals.icu gespeichert, aber die Weitergabe meldet: ${text}`, 'bad');
-    } else {
-      show('send-message', 'In Intervals.icu gespeichert, kein Fehler gemeldet. Synchronisiere jetzt den ROAM und sieh nach, ob das Training dort erscheint.', 'good');
-    }
-  });
-});
-
-$('delete').addEventListener('click', () => run($('delete'), 'send-message', async () => {
-  try {
-    await api.deleteEvent(localStorage.getItem(KEY), localStorage.getItem(LAST));
-  } catch (e) {
-    if (e.status !== 404) throw e; // Schon weg ist auch in Ordnung.
-  }
-  localStorage.removeItem(LAST);
-  show('send-message', 'Training aus dem Kalender gelöscht.', 'good');
-  render();
-}));
-
-$('date').value = tomorrow();
-initBuilder();
-const saved = localStorage.getItem(KEY);
-if (saved) run($('connect'), 'login-message', () => connect(saved)).then(render);
-else render();
+initBuilder(updateSendArea);
+initCalendar();
+const saved = getKey();
+if (saved) {
+  // Das Eingabefeld erscheint nur, wenn die gespeicherte Verbindung nicht klappt.
+  run($('connect'), 'login-message', () => connect(saved)).then(() => { $('login').hidden = !$('connected').hidden; });
+} else {
+  setConnection(null);
+}
