@@ -1,9 +1,10 @@
 import * as api from './api.js';
+import { getWorkout, initBuilder, setRide } from './builder.js';
 import { toEvent, totalSeconds } from './model.js';
-import { TEST_WORKOUTS, checkSetup, rideSettings, tomorrow } from './workout.js';
+import { checkSetup, rideSettings, tomorrow } from './workout.js';
 
 const KEY = 'intervals-key';
-const LAST = 'test-event-id';
+const LAST = 'test-event-id'; // zuletzt gesendetes Training
 const $ = (id) => document.getElementById(id);
 let ride = null;
 
@@ -28,7 +29,7 @@ function render() {
   const connected = Boolean(ride);
   $('login').hidden = connected;
   $('connected').hidden = !connected;
-  $('test').hidden = !connected;
+  $('send-section').hidden = !connected;
   $('delete').hidden = !localStorage.getItem(LAST);
 }
 
@@ -37,7 +38,10 @@ async function connect(key) {
   const athlete = await api.getAthlete(key);
   localStorage.setItem(KEY, key);
   ride = rideSettings(athlete) ?? {};
-  $('checks').replaceChildren(...checkSetup(athlete).map((c) => {
+  setRide(ride);
+  const checks = checkSetup(athlete);
+  if (checks.some((c) => !c.ok)) $('settings').open = true;
+  $('checks').replaceChildren(...checks.map((c) => {
     const li = document.createElement('li');
     li.className = c.ok ? 'ok' : 'missing';
     const label = document.createElement('strong');
@@ -69,57 +73,59 @@ $('refresh').addEventListener('click', () => run($('refresh'), 'connected-messag
 $('logout').addEventListener('click', () => {
   localStorage.removeItem(KEY);
   ride = null;
+  setRide(null);
   show('connected-message', '');
-  show('test-message', '');
+  show('send-message', '');
   render();
 });
 
-$('test-form').addEventListener('submit', (e) => {
+$('send-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  run($('send'), 'test-message', async () => {
+  run($('send'), 'send-message', async () => {
     const key = localStorage.getItem(KEY);
-    const workout = TEST_WORKOUTS[new FormData($('test-form')).get('workout')];
+    const workout = getWorkout();
     if (workout.target === 'POWER' && !ride.ftp) throw new Error('Trage zuerst deinen FTP in Intervals.icu ein und lade die Werte neu.');
     if (workout.target === 'HR' && !ride.lthr) throw new Error('Trage zuerst deinen Schwellenpuls in Intervals.icu ein und lade die Werte neu.');
-    show('test-message', 'Sende …');
+    show('send-message', 'Sende …');
     const event = await api.createEvent(key, toEvent(workout, $('date').value));
     localStorage.setItem(LAST, event.id);
     render();
     if (event.moving_time !== totalSeconds(workout)) {
-      show('test-message', 'Gespeichert, aber Intervals.icu hat die Blöcke nicht wie erwartet erkannt. Bitte sieh dir das Training im Kalender an.', 'bad');
+      show('send-message', 'Gespeichert, aber Intervals.icu hat die Blöcke nicht wie erwartet erkannt. Bitte sieh dir das Training im Kalender an.', 'bad');
       return;
     }
-    show('test-message', 'In Intervals.icu gespeichert. Prüfe die Weitergabe an Wahoo …');
+    show('send-message', 'In Intervals.icu gespeichert. Prüfe die Weitergabe an Wahoo …');
     await new Promise((r) => setTimeout(r, 8000));
     let saved;
     try {
       saved = await api.getEvent(key, event.id);
     } catch {
-      show('test-message', 'In Intervals.icu gespeichert. Ob es an Wahoo weitergegeben wurde, konnte nicht geprüft werden.', 'bad');
+      show('send-message', 'In Intervals.icu gespeichert. Ob es an Wahoo weitergegeben wurde, konnte nicht geprüft werden.', 'bad');
       return;
     }
     const errors = [saved.push_errors ?? []].flat();
     if (errors.length) {
       const text = errors.map((x) => [x.service, x.message].filter(Boolean).join(': ')).join(' / ');
-      show('test-message', `In Intervals.icu gespeichert, aber die Weitergabe meldet: ${text}`, 'bad');
+      show('send-message', `In Intervals.icu gespeichert, aber die Weitergabe meldet: ${text}`, 'bad');
     } else {
-      show('test-message', 'In Intervals.icu gespeichert, kein Fehler gemeldet. Synchronisiere jetzt den ROAM und sieh nach, ob das Training dort erscheint.', 'good');
+      show('send-message', 'In Intervals.icu gespeichert, kein Fehler gemeldet. Synchronisiere jetzt den ROAM und sieh nach, ob das Training dort erscheint.', 'good');
     }
   });
 });
 
-$('delete').addEventListener('click', () => run($('delete'), 'test-message', async () => {
+$('delete').addEventListener('click', () => run($('delete'), 'send-message', async () => {
   try {
     await api.deleteEvent(localStorage.getItem(KEY), localStorage.getItem(LAST));
   } catch (e) {
     if (e.status !== 404) throw e; // Schon weg ist auch in Ordnung.
   }
   localStorage.removeItem(LAST);
-  show('test-message', 'Testtraining gelöscht.', 'good');
+  show('send-message', 'Training aus dem Kalender gelöscht.', 'good');
   render();
 }));
 
 $('date').value = tomorrow();
-render();
+initBuilder();
 const saved = localStorage.getItem(KEY);
-if (saved) run($('connect'), 'login-message', () => connect(saved));
+if (saved) run($('connect'), 'login-message', () => connect(saved)).then(render);
+else render();

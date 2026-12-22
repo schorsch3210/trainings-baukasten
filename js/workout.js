@@ -26,21 +26,15 @@ export function checkSetup(athlete) {
   ];
 }
 
-const easy = (warm, hard, rest) => [step(180, ...warm), repeat(2, step(60, ...hard), step(60, ...rest)), step(180, ...warm)];
-
-export const TEST_WORKOUTS = {
-  power: { name: 'App-Test Watt', target: 'POWER', unit: '%', blocks: easy([50], [75], [55]) },
-  hr: { name: 'App-Test Puls', target: 'HR', unit: '%', blocks: easy([65, 75], [75, 85], [65, 75]) },
-  // Enthält alles, was das Modell kann: Rampe, verschachtelte Wiederholung, Bereich, Trittfrequenz, Bezeichnung.
-  complex: {
-    name: 'App-Test Umfangreich',
-    target: 'POWER',
-    unit: '%',
-    blocks: [
-      ramp(300, 40, 70, { label: 'Einfahren' }),
-      repeat(2, repeat(3, step(30, 110), step(30, 50)), step(120, 50, 50, { label: 'Pause' })),
-      step(180, 75, 80, { cadence: { low: 85, high: 95 }, label: 'Tempo' }),
-      step(180, 45, 45, { label: 'Ausfahren' }),
-    ],
-  },
+// Beispiel beim ersten Start. Zeigt, was der Baukasten kann.
+export const START_WORKOUT = {
+  name: 'Beispiel: 2 × 3 × 30/30',
+  target: 'POWER',
+  unit: '%',
+  blocks: [
+    ramp(300, 40, 70, { label: 'Einfahren' }),
+    repeat(2, repeat(3, step(30, 110), step(30, 50)), step(120, 50, 50, { label: 'Pause' })),
+    step(180, 75, 80, { cadence: { low: 85, high: 95 }, label: 'Tempo' }),
+    step(180, 45, 45, { label: 'Ausfahren' }),
+  ],
 };

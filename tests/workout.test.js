@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TEST_WORKOUTS, checkSetup, tomorrow } from '../js/workout.js';
-import { toText, totalSeconds, validate } from '../js/model.js';
+import { START_WORKOUT, checkSetup, tomorrow } from '../js/workout.js';
+import { totalSeconds, validate } from '../js/model.js';
 import { authHeader, errorText } from '../js/api.js';
 
 test('morgen funktioniert über Monats- und Jahresende', () => {
@@ -9,11 +9,9 @@ test('morgen funktioniert über Monats- und Jahresende', () => {
   assert.equal(tomorrow(new Date(2028, 1, 28)), '2028-02-29');
 });
 
-test('Testtrainings sind gültig und richtig übersetzt', () => {
-  assert.equal(toText(TEST_WORKOUTS.power), '- 3m 50%\n\n2x\n- 1m 75%\n- 1m 55%\n\n- 3m 50%');
-  assert.match(toText(TEST_WORKOUTS.hr), /^- 3m 65-75% LTHR\n/);
-  assert.equal(totalSeconds(TEST_WORKOUTS.complex), 21 * 60);
-  for (const w of Object.values(TEST_WORKOUTS)) assert.deepEqual(validate(w), []);
+test('Beispieltraining ist gültig', () => {
+  assert.equal(totalSeconds(START_WORKOUT), 21 * 60);
+  assert.deepEqual(validate(START_WORKOUT), []);
 });
 
 test('Prüfung erkennt vollständige und fehlende Einstellungen', () => {

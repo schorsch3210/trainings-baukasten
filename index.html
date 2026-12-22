@@ -14,10 +14,10 @@
   <main>
     <h1>Trainings-Baukasten</h1>
 
-    <section id="login">
+    <section id="login" hidden>
       <h2>Mit Intervals.icu verbinden</h2>
-      <p>Den Schlüssel findest du in Intervals.icu in den Einstellungen, fast ganz unten bei
-        „Developer Settings“ als „API Key“.
+      <p>Den Schlüssel findest du in Intervals.icu in den Einstellungen, fast ganz unten bei den
+        Entwicklereinstellungen als „API-Schlüssel“.
         <a href="https://intervals.icu/settings" target="_blank" rel="noopener">Einstellungen öffnen</a></p>
       <form id="login-form">
         <label for="key">API-Schlüssel</label>
@@ -28,33 +28,72 @@
       <p id="login-message" class="message" role="status"></p>
     </section>
 
-    <section id="connected" hidden>
-      <h2>Deine Einstellungen</h2>
-      <ul id="checks"></ul>
-      <div class="row">
-        <button id="refresh" type="button" class="secondary">Neu laden</button>
-        <button id="logout" type="button" class="secondary">Schlüssel entfernen</button>
+    <section id="builder">
+      <div class="head">
+        <h2>Training</h2>
+        <div class="row">
+          <button id="undo" type="button" class="small">Rückgängig</button>
+          <button id="new" type="button" class="small">Leeren</button>
+        </div>
       </div>
-      <p id="connected-message" class="message" role="status"></p>
+      <label class="field wide" for="name"><span>Name</span></label>
+      <input id="name" type="text" maxlength="80" autocomplete="off">
+      <fieldset class="choice">
+        <legend>Steuerung</legend>
+        <label><input type="radio" name="steering" value="%"> % vom FTP</label>
+        <label><input type="radio" name="steering" value="W"> Watt</label>
+        <label><input type="radio" name="steering" value="HR"> Puls</label>
+      </fieldset>
+
+      <dl class="stats">
+        <div><dt>Dauer</dt><dd id="duration"></dd></div>
+        <div><dt>Belastung (TSS)</dt><dd id="tss"></dd></div>
+        <div><dt>Intensität</dt><dd id="intensity"></dd></div>
+      </dl>
+
+      <div>
+        <div id="chart">
+          <div id="profile"></div>
+          <p id="hover" class="note"></p>
+          <ul id="zones" aria-label="Zeit pro Zone"></ul>
+        </div>
+      </div>
+
+      <ul id="errors" role="status"></ul>
+      <p id="builder-note" class="note" role="status"></p>
+      <ol id="blocks" class="blocks"></ol>
+      <p id="empty" class="note">Noch keine Blöcke. Füge unten den ersten hinzu.</p>
+      <div class="row add">
+        <button type="button" class="secondary" data-add="warmup">+ Einfahren</button>
+        <button type="button" class="secondary" data-add="block">+ Block</button>
+        <button type="button" class="secondary" data-add="intervals">+ Intervalle</button>
+        <button type="button" class="secondary" data-add="cooldown">+ Ausfahren</button>
+      </div>
     </section>
 
-    <section id="test" hidden>
-      <h2>Testtraining senden</h2>
-      <form id="test-form">
+    <section id="send-section" hidden>
+      <h2>In den Kalender senden</h2>
+      <form id="send-form">
         <label for="date">Datum</label>
         <input id="date" type="date" required>
-        <fieldset>
-          <legend>Training</legend>
-          <label><input type="radio" name="workout" value="power" checked> Watt: 10 min, locker</label>
-          <label><input type="radio" name="workout" value="hr"> Puls: 10 min, locker</label>
-          <label><input type="radio" name="workout" value="complex"> Umfangreich: 21 min nach Watt, mit Stufen, kurzen Intervallen und Trittfrequenz</label>
-        </fieldset>
         <div class="row">
-          <button id="send">In den Kalender senden</button>
-          <button id="delete" type="button" class="secondary" hidden>Letztes Testtraining löschen</button>
+          <button id="send">Training senden</button>
+          <button id="delete" type="button" class="secondary" hidden>Zuletzt gesendetes löschen</button>
         </div>
       </form>
-      <p id="test-message" class="message" role="status"></p>
+      <p id="send-message" class="message" role="status"></p>
+    </section>
+
+    <section id="connected" hidden>
+      <details id="settings">
+        <summary>Verbindung und Werte aus Intervals.icu</summary>
+        <ul id="checks"></ul>
+        <div class="row">
+          <button id="refresh" type="button" class="secondary">Neu laden</button>
+          <button id="logout" type="button" class="secondary">Schlüssel entfernen</button>
+        </div>
+        <p id="connected-message" class="message" role="status"></p>
+      </details>
     </section>
   </main>
 </body>

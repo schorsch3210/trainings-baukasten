@@ -17,6 +17,10 @@ Intervals.icu-Kalender und von dort zum Wahoo ROAM. Schritte und Entscheidungen:
 - Muss am PC und am Handy funktionieren.
 - Rechenlogik (Trainingsmodell, TSS, Kohlenhydrate) von der Oberfläche trennen und testen.
 
+Aufbau: `js/model.js` (Training, Prüfung, Textformat), `js/edit.js` (Bearbeiten, Zonen, Texte),
+`js/builder.js` und `js/profile.js` (Oberfläche, Grafik), `js/app.js` (Verbindung, Senden).
+Die Zonenfarben in `css/style.css` sind auf Farbenblindheit geprüft.
+
 ## Sicherheit
 
 - Den Intervals.icu-Schlüssel nie in Code, Commits, Logs oder URLs schreiben. Er liegt nur
