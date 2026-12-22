@@ -74,6 +74,11 @@ Jeder Schritt endet mit einem Test und einem Commit.
 
 Spätestens vor Schritt 8 (Veröffentlichen) erledigen.
 
+## Mögliche Erweiterungen (erst prüfen, ob sinnvoll)
+
+- **FTP und Schwellenpuls aus der App ändern:** Bisher liest die App die Werte nur aus
+  Intervals.icu. Zu bedenken: Die Werte wirken dort auf Zonen und Belastung aller Auswertungen.
+
 ## Kohlenhydrate: Startwerte
 
 | Dauer | Richtwert |
