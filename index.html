@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://intervals.icu; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Trainings-Baukasten</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Trainings-Baukasten</h1>
+
+    <section id="login">
+      <h2>Mit Intervals.icu verbinden</h2>
+      <p>Den Schlüssel findest du in Intervals.icu in den Einstellungen, fast ganz unten bei
+        „Developer Settings“ als „API Key“.
+        <a href="https://intervals.icu/settings" target="_blank" rel="noopener">Einstellungen öffnen</a></p>
+      <form id="login-form">
+        <label for="key">API-Schlüssel</label>
+        <input id="key" type="password" autocomplete="off" required>
+        <button id="connect">Verbinden</button>
+      </form>
+      <p class="note">Der Schlüssel wird nur in diesem Browser gespeichert und nur an Intervals.icu gesendet.</p>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+
+    <section id="connected" hidden>
+      <h2>Deine Einstellungen</h2>
+      <ul id="checks"></ul>
+      <div class="row">
+        <button id="refresh" type="button" class="secondary">Neu laden</button>
+        <button id="logout" type="button" class="secondary">Schlüssel entfernen</button>
+      </div>
+      <p id="connected-message" class="message" role="status"></p>
+    </section>
+
+    <section id="test" hidden>
+      <h2>Testtraining senden</h2>
+      <p>10 Minuten, locker: 3 min Einfahren, 2-mal 1 min etwas stärker und 1 min leicht, 3 min Ausfahren.</p>
+      <form id="test-form">
+        <label for="date">Datum</label>
+        <input id="date" type="date" required>
+        <fieldset>
+          <legend>Steuerung</legend>
+          <label><input type="radio" name="target" value="POWER" checked> Watt</label>
+          <label><input type="radio" name="target" value="HR"> Puls</label>
+        </fieldset>
+        <div class="row">
+          <button id="send">In den Kalender senden</button>
+          <button id="delete" type="button" class="secondary" hidden>Letztes Testtraining löschen</button>
+        </div>
+      </form>
+      <p id="test-message" class="message" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

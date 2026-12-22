@@ -29,3 +29,8 @@ Intervals.icu-Kalender und von dort zum Wahoo ROAM. Schritte und Entscheidungen:
 - Ein Training hat genau eine Zielart, Watt oder Puls. Wahoo erlaubt keine Mischung.
 - Trittfrequenz ist als Zusatzziel erlaubt.
 - Rampen als kleine Stufen ausgeben, da Wahoo sie offenbar nicht unterstützt.
+
+## Befehle
+
+- App starten: Doppelklick auf `start.bat` oder `node scripts/server.mjs`, dann http://localhost:5173
+- Tests: `node --test`
