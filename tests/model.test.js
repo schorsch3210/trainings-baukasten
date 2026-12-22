@@ -47,6 +47,7 @@ test('Belastung: eine Stunde an der Schwelle ist 100 TSS', () => {
   assert.deepEqual(estimateLoad(workout([step(3600, 100)])), { tss: 100, intensity: 100 });
   assert.deepEqual(estimateLoad(workout([step(3600, 125)], { unit: 'W' }), 250), { tss: 25, intensity: 50 });
   assert.equal(estimateLoad(workout([step(3600, 125)], { unit: 'W' }), undefined), null);
+  assert.deepEqual(estimateLoad(workout([step(3600, 100)], { target: 'HR' })), { tss: 100, intensity: 100 });
   assert.deepEqual(estimateLoad(workout([])), { tss: 0, intensity: 0 });
 });
 

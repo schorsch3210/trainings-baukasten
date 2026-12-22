@@ -84,31 +84,28 @@ export function flatten(blocks) {
 }
 
 // Geschätzte Belastung. Watt: Normalized Power mit gleitendem 30-Sekunden-Mittel.
-// Puls: nur grobe Schätzung, weil der Puls verzögert auf die Leistung reagiert.
+// Puls: nur grobe Schätzung. Der Puls sinkt bei lockerem Fahren viel weniger als die Leistung
+// (z. B. 84 % Schwellenpuls bei etwa 70 % FTP), deshalb wird er erst umgerechnet.
 // Liefert null, wenn für Watt-Angaben der FTP fehlt.
 export function estimateLoad(workout, ftp) {
   if (workout.unit === 'W' && !ftp) return null;
   const scale = workout.unit === 'W' ? ftp : 100;
   const values = [];
   for (const s of flatten(workout.blocks)) {
-    const value = (s.low + s.high) / 2 / scale;
+    const middle = (s.low + s.high) / 2 / scale;
+    const value = workout.target === 'HR' ? Math.max(0.3, 1 - (1 - middle) * 1.75) : middle;
     for (let i = 0; i < s.seconds; i++) values.push(value);
   }
   if (!values.length) return { tss: 0, intensity: 0 };
 
-  let intensity;
-  if (workout.target === 'HR') {
-    intensity = Math.sqrt(sum(values.map((v) => v ** 2)) / values.length);
-  } else {
-    let window = 0;
-    let total = 0;
-    values.forEach((v, i) => {
-      window += v;
-      if (i >= 30) window -= values[i - 30];
-      total += (window / Math.min(i + 1, 30)) ** 4;
-    });
-    intensity = (total / values.length) ** 0.25;
-  }
+  let window = 0;
+  let total = 0;
+  values.forEach((v, k) => {
+    window += v;
+    if (k >= 30) window -= values[k - 30];
+    total += (window / Math.min(k + 1, 30)) ** 4;
+  });
+  const intensity = (total / values.length) ** 0.25;
   return {
     tss: Math.round((values.length / 3600) * intensity ** 2 * 100),
     intensity: Math.round(intensity * 100),

@@ -2,6 +2,7 @@
 
 Stand: 22.12.2026. Schritt 1: Übertragung zum Wahoo klappt, Fahrt auf dem Kickr noch offen.
 Schritt 2: Trainingsmodell gebaut. Schritt 3: Baukasten gebaut.
+Schritt 4: Vorlagen gebaut.
 
 ## Ziel
 

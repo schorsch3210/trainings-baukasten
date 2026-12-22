@@ -113,3 +113,15 @@ select { width: 100%; padding: .65rem; font: inherit; color: inherit; background
 summary { cursor: pointer; font-weight: 600; min-height: 2rem; }
 details[open] summary { margin-bottom: .5rem; }
 @media (min-width: 34rem) { .editor { grid-template-columns: repeat(4, 1fr); } }
+
+/* --- Vorlagen --- */
+#templates { border: 1px solid var(--line); border-radius: .4rem; margin-bottom: .9rem; }
+#templates summary { padding: .7rem; color: var(--accent); }
+#templates[open] summary { margin: 0; }
+#builder-note { margin: 0 0 .75rem; }
+#template-list { list-style: none; margin: 0; padding: 0 .7rem .7rem; display: grid; gap: 1rem; }
+#template-list li { border-top: 1px solid var(--line); padding-top: .7rem; }
+#template-list h3 { margin: 0; font-size: 1rem; }
+#template-list .note { margin: .1rem 0 .5rem; }
+.variant { display: grid; text-align: left; }
+.variant span { color: var(--muted); font-weight: 400; font-size: .85rem; }

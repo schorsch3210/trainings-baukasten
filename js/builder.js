@@ -3,6 +3,7 @@ import { h } from './dom.js';
 import * as edit from './edit.js';
 import { estimateLoad, ramp, repeat, step, totalSeconds, validate } from './model.js';
 import { drawProfile } from './profile.js';
+import { TEMPLATES, buildTemplate } from './templates.js';
 import { START_WORKOUT } from './workout.js';
 
 const DRAFT = 'draft';
@@ -205,6 +206,30 @@ function blockItem(block, path) {
   return item;
 }
 
+// --- Vorlagen ---------------------------------------------------------------
+
+function applyTemplate(template, variant) {
+  const next = buildTemplate(template, variant, { target: workout.target, unit: workout.unit, ftp: ride?.ftp });
+  const switched = next.target !== workout.target ? ' Sie wird nach % vom FTP gesteuert, weil der Puls für kurze Intervalle zu langsam reagiert.' : '';
+  $('templates').open = false;
+  change(next, { path: null, note: `Vorlage „${next.name}“ geladen.${switched} Mit „Rückgängig“ holst du das vorherige Training zurück.` });
+  $('templates').querySelector('summary').focus();
+}
+
+function renderTemplates() {
+  const steering = { target: workout.target, unit: workout.unit, ftp: ride?.ftp };
+  $('template-list').replaceChildren(...TEMPLATES.map((t) => h('li', {},
+    h('h3', {}, t.name),
+    h('p', { class: 'note' }, t.text, workout.target === 'HR' && !t.hr && ' Nur nach Watt.'),
+    h('div', { class: 'row' }, t.variants.map((v) => {
+      const w = buildTemplate(t, v, steering);
+      const load = estimateLoad(w, ride?.ftp);
+      return h('button', { type: 'button', class: 'small variant', onclick: () => applyTemplate(t, v) },
+        h('strong', {}, v.label),
+        h('span', {}, `${edit.formatDuration(totalSeconds(w))}${load ? ` · ${load.tss} TSS` : ''}`));
+    })))));
+}
+
 // --- Anzeige ----------------------------------------------------------------
 
 function render(focus, focusPath = open) {
@@ -226,6 +251,7 @@ function render(focus, focusPath = open) {
 // Aktualisiert alles ausser den Eingabefeldern, damit beim Tippen nichts verloren geht.
 function refresh() {
   $('undo').disabled = !undo.length;
+  if ($('templates').open) renderTemplates();
   $('empty').hidden = workout.blocks.length > 0;
 
   const errors = validate(workout);
@@ -319,6 +345,7 @@ export function initBuilder() {
   $('new').addEventListener('click', () => change({ name: 'Neues Training', target: workout.target, unit: workout.unit, blocks: [] }, {
     path: null, note: 'Leeres Training. Mit „Rückgängig“ holst du das vorherige zurück.',
   }));
+  $('templates').addEventListener('toggle', () => { if ($('templates').open) renderTemplates(); });
   let width = 0;
   new ResizeObserver(([entry]) => {
     const now = Math.floor(entry.contentRect.width);

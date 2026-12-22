@@ -18,7 +18,7 @@ Intervals.icu-Kalender und von dort zum Wahoo ROAM. Schritte und Entscheidungen:
 - Rechenlogik (Trainingsmodell, TSS, Kohlenhydrate) von der Oberfläche trennen und testen.
 
 Aufbau: `js/model.js` (Training, Prüfung, Textformat), `js/edit.js` (Bearbeiten, Zonen, Texte),
-`js/builder.js` und `js/profile.js` (Oberfläche, Grafik), `js/app.js` (Verbindung, Senden).
+`js/templates.js` (Vorlagen), `js/builder.js` und `js/profile.js` (Oberfläche, Grafik), `js/app.js` (Verbindung, Senden).
 Die Zonenfarben in `css/style.css` sind auf Farbenblindheit geprüft.
 
 ## Sicherheit
