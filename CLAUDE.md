@@ -1,0 +1,31 @@
+# Trainings-Baukasten für Intervals.icu und Wahoo
+
+Web-App zum Zusammenstellen von Radtrainings für den Smarttrainer. Trainings gehen in den
+Intervals.icu-Kalender und von dort zum Wahoo ROAM. Schritte und Entscheidungen: `PLAN.md`.
+
+## Zusammenarbeit
+
+- Der Nutzer ist Anfänger: auf Deutsch antworten, einfach erklären, Fachbegriffe kurz erläutern.
+- Schritte aus `PLAN.md` der Reihe nach umsetzen.
+- Nach jedem funktionierenden Schritt einen Commit machen. Vorher testen.
+- Commit-Nachrichten auf Deutsch, kurz und verständlich.
+- Oberfläche der App auf Deutsch.
+
+## Technik
+
+- Reines HTML, CSS und JavaScript (ES-Module). Kein Framework, kein Build-Schritt, kein Server.
+- Muss am PC und am Handy funktionieren.
+- Rechenlogik (Trainingsmodell, TSS, Kohlenhydrate) von der Oberfläche trennen und testen.
+
+## Sicherheit
+
+- Den Intervals.icu-Schlüssel nie in Code, Commits, Logs oder URLs schreiben. Er liegt nur
+  im `localStorage` des Browsers, und der Nutzer gibt ihn selbst ein.
+- Das Repository wird voraussichtlich öffentlich: keine persönlichen Daten einchecken.
+
+## Fachliche Regeln
+
+- Intervals.icu-API: Basic Auth, Benutzername `API_KEY`, Passwort ist der Schlüssel.
+- Ein Training hat genau eine Zielart, Watt oder Puls. Wahoo erlaubt keine Mischung.
+- Trittfrequenz ist als Zusatzziel erlaubt.
+- Rampen als kleine Stufen ausgeben, da Wahoo sie offenbar nicht unterstützt.

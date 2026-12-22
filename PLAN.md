@@ -1,0 +1,89 @@
+# Plan: Trainings-Baukasten für Intervals.icu und Wahoo
+
+Stand: 22.12.2026. Noch nichts gebaut.
+
+## Ziel
+
+Trainings für den Kickr einfach zusammenstellen, in den Intervals.icu-Kalender
+speichern und von dort automatisch auf den Wahoo ROAM bekommen.
+
+```
+App (PC/Handy)  ->  Intervals.icu-Kalender  ->  Wahoo  ->  ROAM  ->  Kickr
+```
+
+Die App spricht nur mit Intervals.icu. Den Rest übernimmt die bestehende Verbindung.
+
+## Entscheidungen
+
+| Thema | Entscheidung |
+|---|---|
+| Geräte | PC und Handy/Tablet, bereitgestellt über GitHub Pages |
+| Nutzer | Nur eine Person, mit eigenem Intervals.icu-Schlüssel |
+| Bedienung | Vorlage wählen, dann im Baukasten anpassen |
+| Steuerung | Pro Training entweder Watt oder Puls |
+| Extras | Eigene Bibliothek, Belastung (TSS), Trittfrequenz |
+| Kohlenhydrate | Gramm pro Stunde und Zeitplan |
+| Später | Kalenderansicht, eigene Verpflegungsprodukte |
+
+## Technik
+
+- Reines HTML, CSS und JavaScript, ohne Framework und ohne eigenen Server.
+- Geprüft: Intervals.icu erlaubt Aufrufe direkt aus dem Browser (CORS).
+- Node.js wird nur auf dem PC gebraucht, für Tests und den lokalen Start.
+- Der Schlüssel steht nie im Code, sondern nur im Browser des jeweiligen Geräts.
+  Auf jedem Gerät wird er einmal eingegeben.
+
+## Schritte
+
+Jeder Schritt endet mit einem Test und einem Commit.
+
+1. **Übertragung beweisen.** Node.js installieren und die Einstellungen in Intervals.icu
+   prüfen (FTP, Schwellenpuls, Zonen, "Upload planned workouts" für Wahoo).
+   Minimale Seite: Schlüssel eingeben, FTP anzeigen, ein kurzes Testtraining senden.
+   *Fertig, wenn:* das Testtraining auf dem ROAM erscheint und der Kickr die Watt hält.
+2. **Trainingsmodell.** Blöcke, Wiederholungen, Watt- und Pulsziele, Trittfrequenz und
+   die Übersetzung in das Textformat von Intervals.icu.
+   *Fertig, wenn:* die automatischen Tests bestehen.
+3. **Baukasten.** Blöcke hinzufügen, ändern, kopieren, verschieben und wiederholen.
+   Profilgrafik in Zonenfarben, dazu Dauer, TSS und Intensität.
+   *Fertig, wenn:* ein komplexes Training am PC und am Handy gebaut werden kann.
+4. **Vorlagen.** Erholung, Grundlage, Tempo, Sweet Spot, Schwelle, VO2max,
+   30/30 und Sprints.
+   *Fertig, wenn:* ein Training in wenigen Klicks steht.
+5. **Kalender.** Datum wählen, senden, geplantes Training ändern oder löschen.
+   *Fertig, wenn:* nichts doppelt angelegt wird und Fehler verständlich gemeldet werden.
+6. **Bibliothek.** Eigene Trainings speichern und wiederverwenden. Bevorzugt in der
+   Bibliothek von Intervals.icu, damit PC und Handy dieselben Trainings sehen.
+   *Fertig, wenn:* ein am PC gespeichertes Training am Handy erscheint.
+7. **Kohlenhydrate.** Empfehlung pro Stunde, Gesamtmenge und Zeitplan, auf Wunsch auch
+   im Beschreibungstext des Trainings.
+   *Fertig, wenn:* die Werte für kurze, lange, lockere und harte Trainings plausibel sind.
+8. **Veröffentlichen.** GitHub Pages einrichten und auf dem Handy testen.
+   Vorher prüfen: kein Schlüssel und keine private E-Mail-Adresse im Verlauf.
+
+## Kohlenhydrate: Startwerte
+
+| Dauer | Richtwert |
+|---|---|
+| unter 60 min | nicht nötig |
+| 60 bis 90 min | ca. 30 g/h |
+| 90 min bis 3 h | 45 bis 60 g/h |
+| über 3 h | bis 90 g/h, mit Glukose und Fruktose |
+
+Bei lockeren Einheiten eher weniger. Hohe Mengen langsam steigern.
+Das sind allgemeine Richtwerte und keine medizinische Beratung.
+
+## Offene Punkte und Risiken
+
+Quelle für die Wahoo-Punkte ist das Intervals.icu-Forum, daher selbst testen.
+
+- **Per App erstellte Trainings:** Nicht bestätigt, dass sie genauso zu Wahoo gehen wie
+  von Hand erstellte. Deshalb kommt dieser Test zuerst.
+- **Training für heute:** Laut einem Nutzer kam es nicht an, für morgen schon.
+- **Rampen:** Werden von Wahoo offenbar nicht unterstützt. Die App baut sie als
+  kleine Stufen.
+- **Puls-Trainings:** Unklar, wie sich der Kickr verhält, wenn es kein Wattziel gibt.
+  Eventuell muss der Widerstand dann von Hand geregelt werden.
+- **Gemischte Ziele:** Watt und Puls im selben Training gehen nicht.
+- **GitHub Pages:** Kostenlos nur mit öffentlichem Code. Trainingsdaten und Schlüssel
+  sind darin nicht enthalten.
