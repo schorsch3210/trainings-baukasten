@@ -79,6 +79,14 @@ Spätestens vor Schritt 8 (Veröffentlichen) erledigen.
 - **FTP und Schwellenpuls aus der App ändern:** Bisher liest die App die Werte nur aus
   Intervals.icu. Zu bedenken: Die Werte wirken dort auf Zonen und Belastung aller Auswertungen.
 
+- **Richtige App für andere Personen:** Der Nutzer findet die App sehr hilfreich und möchte
+  prüfen, ob sie auch für andere angeboten werden soll. Zu klären:
+  - Anmeldung über Intervals.icu (OAuth) statt eigenem Schlüssel. Der Zugang muss dort beantragt
+    werden. Braucht es dafür einen Server?
+  - Webseite, installierbare Web-App oder App im App Store bzw. Play Store?
+  - Andere Radcomputer als Wahoo, weitere Sprachen
+  - Datenschutz, Nutzungsbedingungen von Intervals.icu, Kosten und Betreuung
+
 ## Kohlenhydrate: Startwerte
 
 | Dauer | Richtwert |
