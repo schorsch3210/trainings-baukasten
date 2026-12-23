@@ -31,6 +31,16 @@ export function renewUid() {
   localStorage.setItem(DRAFT, JSON.stringify(workout));
 }
 
+// Merkt sich, zu welchem Eintrag in „Eigene Trainings“ das Training gehört.
+// Gilt auch für ältere Stände, damit „Rückgängig“ die Zuordnung nicht verliert.
+export function setLibraryId(uid, libraryId) {
+  const mark = (w) => (w.uid === uid ? { ...w, libraryId } : w);
+  undo = undo.map(mark);
+  workout = mark(workout);
+  localStorage.setItem(DRAFT, JSON.stringify(workout));
+  onChange();
+}
+
 export function setRide(value) {
   ride = value;
   render();

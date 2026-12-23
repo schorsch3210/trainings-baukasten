@@ -43,3 +43,11 @@ export const createEvent = (key, event) => request(key, '/events?upsertOnUid=tru
 export const updateEvent = (key, id, event) => request(key, `/events/${encodeURIComponent(id)}`, { method: 'PUT', body: event });
 export const getEvent = (key, id) => request(key, `/events/${encodeURIComponent(id)}`);
 export const deleteEvent = (key, id) => request(key, `/events/${encodeURIComponent(id)}`, { method: 'DELETE' });
+
+// Trainingsbibliothek
+export const listFolders = (key) => request(key, '/folders');
+export const createFolder = (key, folder) => request(key, '/folders', { method: 'POST', body: folder });
+export const listWorkouts = (key, folderId) => request(key, `/folders/${encodeURIComponent(folderId)}/workouts`);
+export const createWorkout = (key, workout) => request(key, '/workouts', { method: 'POST', body: workout });
+export const updateWorkout = (key, id, workout) => request(key, `/workouts/${encodeURIComponent(id)}`, { method: 'PUT', body: workout });
+export const deleteWorkout = (key, id) => request(key, `/workouts/${encodeURIComponent(id)}`, { method: 'DELETE' });

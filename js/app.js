@@ -2,6 +2,7 @@
 import * as api from './api.js';
 import { initBuilder, setRide } from './builder.js';
 import { initCalendar, refreshCalendar, setCalendarRide, updateSendArea } from './calendar.js';
+import { initLibrary, refreshLibrary, setLibraryRide, updateLibrary } from './library-ui.js';
 import { getKey, h, run, show } from './dom.js';
 import { checkSetup, rideSettings } from './workout.js';
 
@@ -10,6 +11,7 @@ const $ = (id) => document.getElementById(id);
 function setConnection(ride) {
   setRide(ride);
   setCalendarRide(ride);
+  setLibraryRide(ride);
   $('login').hidden = Boolean(ride);
   for (const id of ['connected', 'send-section', 'calendar']) $(id).hidden = !ride;
 }
@@ -23,7 +25,7 @@ async function connect(key) {
   $('checks').replaceChildren(...checks.map((c) => h('li', { class: c.ok ? 'ok' : 'missing' }, h('strong', {}, c.label), h('span', {}, c.text))));
   show('login-message', '');
   setConnection(rideSettings(athlete) ?? {});
-  await refreshCalendar();
+  await Promise.all([refreshCalendar(), refreshLibrary()]);
 }
 
 $('login-form').addEventListener('submit', (e) => {
@@ -49,8 +51,9 @@ $('logout').addEventListener('click', () => {
   setConnection(null);
 });
 
-initBuilder(updateSendArea);
+initBuilder(() => { updateSendArea(); updateLibrary(); });
 initCalendar();
+initLibrary();
 const saved = getKey();
 if (saved) {
   // Das Eingabefeld erscheint nur, wenn die gespeicherte Verbindung nicht klappt.

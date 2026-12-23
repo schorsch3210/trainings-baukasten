@@ -39,6 +39,13 @@
       <p id="builder-note" class="note" role="status"></p>
       <details id="templates">
         <summary>Vorlage wählen</summary>
+        <div id="own">
+          <h3>Eigene Trainings</h3>
+          <p id="own-note" class="note"></p>
+          <p id="own-message" class="message" role="status"></p>
+          <ul id="own-list"></ul>
+        </div>
+        <h3 class="group">Fertige Vorlagen</h3>
         <ul id="template-list"></ul>
       </details>
       <label class="field wide" for="name"><span>Name</span></label>
@@ -72,6 +79,16 @@
         <button type="button" class="secondary" data-add="block">+ Block</button>
         <button type="button" class="secondary" data-add="intervals">+ Intervalle</button>
         <button type="button" class="secondary" data-add="cooldown">+ Ausfahren</button>
+      </div>
+
+      <div id="library-save" hidden>
+        <h3>Zum Wiederverwenden speichern</h3>
+        <p id="library-linked" class="note"></p>
+        <div class="row">
+          <button id="library-update" type="button" class="secondary" hidden>Änderungen übernehmen</button>
+          <button id="library-create" type="button" class="secondary"></button>
+        </div>
+        <p id="library-message" class="message" role="status"></p>
       </div>
     </section>
 

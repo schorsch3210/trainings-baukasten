@@ -19,6 +19,7 @@ Intervals.icu-Kalender und von dort zum Wahoo ROAM. Schritte und Entscheidungen:
 
 Aufbau: `js/model.js` (Training, Prüfung, Textformat), `js/edit.js` (Bearbeiten, Zonen, Texte),
 `js/templates.js` (Vorlagen), `js/builder.js` und `js/profile.js` (Oberfläche, Grafik), `js/plan.js` und `js/calendar.js` (Kalender),
+`js/library.js` und `js/library-ui.js` (Eigene Trainings, Ordner „Trainings-Baukasten“ in Intervals.icu),
 `js/app.js` (Verbindung). Jedes Training hat eine `uid`, über die Kalendereinträge wiedererkannt werden.
 Die Zonenfarben in `css/style.css` sind auf Farbenblindheit geprüft.
 

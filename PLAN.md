@@ -1,8 +1,9 @@
 # Plan: Trainings-Baukasten für Intervals.icu und Wahoo
 
-Stand: 22.12.2026. Schritt 1: Übertragung zum Wahoo klappt, Fahrt auf dem Kickr noch offen.
+Stand: 23.12.2026. Schritt 1: Übertragung zum Wahoo klappt, Fahrt auf dem Kickr noch offen.
 Schritt 2: Trainingsmodell gebaut. Schritt 3: Baukasten gebaut.
 Schritt 4: Vorlagen gebaut. Schritt 5: Kalender gebaut, echter Test noch offen.
+Schritt 6: Eigene Trainings gebaut, echter Test noch offen.
 
 ## Ziel
 
@@ -71,6 +72,9 @@ Jeder Schritt endet mit einem Test und einem Commit.
 - [ ] **Kickr mit Puls-Training:** Wie verhält er sich ohne Wattziel?
 - [ ] **Beispieltraining (21 min) auf dem ROAM:** Stimmen Stufen, Wiederholungen und Trittfrequenz?
 - [ ] **Kalender mit echtem Konto:** Senden, ändern, verschieben und löschen. Kommt die Änderung auch auf dem ROAM an?
+- [ ] **Eigene Trainings mit echtem Konto:** Speichern, laden, ändern und löschen. In Intervals.icu
+  liegen sie im Ordner „Trainings-Baukasten“ (nicht umbenennen, sonst findet die App ihn nicht).
+  Ob sie am Handy erscheinen, zeigt sich nach Schritt 8.
 
 Spätestens vor Schritt 8 (Veröffentlichen) erledigen.
 

@@ -1,7 +1,7 @@
 // Verbindung zwischen Trainings im Baukasten und Einträgen im Kalender: reine Logik.
 // Jedes Training hat eine eindeutige Kennung (uid). Damit erkennt die App ihre eigenen
 // Einträge wieder und ändert sie, statt sie doppelt anzulegen.
-import { toEvent, toText, validate } from './model.js';
+import { ramp, rampToSteps, repeat, toEvent, toText, validate } from './model.js';
 
 const PREFIX = 'baukasten-';
 const LIST_DAYS = 365;
@@ -59,8 +59,53 @@ export function syncLinks(links, events) {
 
 // --- Training aus einem Kalendereintrag wiederherstellen ----------------------
 
-const LINE = /^- (?:([^\d]+?) )?(?:(\d+)m(\d+)?|(\d+)s) (\d+)(?:-(\d+))?(w|% LTHR|%)(?: (\d+)(?:-(\d+))?rpm)?$/;
+const LINE = /^- (?:([^\d]+?) )?(?:(\d+)m(\d+)?|(\d+)s) (\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?(w|% LTHR|%)(?: (\d+)(?:-(\d+))?rpm)?$/;
+const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const clean = (text = '') => text.replace(/\r/g, '').split('\n').map((l) => l.trim()).join('\n').trim();
+
+// Rampen stehen im Text als einzelne Stufen. Hier werden sie wieder zu einer Rampe.
+function findRamps(blocks) {
+  const result = [];
+  for (let i = 0; i < blocks.length;) {
+    let found = null;
+    for (let count = Math.min(10, blocks.length - i); count >= 3 && !found; count--) {
+      const steps = blocks.slice(i, i + count);
+      if (steps.some((s) => s.type !== 'step') || steps[0].low === steps.at(-1).low) continue;
+      const { label, cadence } = steps[0];
+      const candidate = ramp(steps.reduce((sum, s) => sum + s.seconds, 0), steps[0].low, steps.at(-1).low, { ...(label && { label }), ...(cadence && { cadence }) });
+      const text = (list) => toText({ target: 'POWER', unit: '%', blocks: list });
+      if (text(rampToSteps(candidate)) === text(steps)) found = { block: candidate, count };
+    }
+    result.push(found?.block ?? blocks[i]);
+    i += found?.count ?? 1;
+  }
+  return result;
+}
+
+// Verschachtelte Wiederholungen stehen ausgeschrieben im Text. Hier werden sie wieder zusammengefasst.
+function findRepeats(blocks) {
+  const result = [];
+  for (let i = 0; i < blocks.length;) {
+    let best = null;
+    for (let length = 1; i + 2 * length <= blocks.length; length++) {
+      const part = blocks.slice(i, i + length);
+      if (!part.some((b) => b.type === 'repeat')) continue;
+      let times = 1;
+      while (times < 50 && equal(part, blocks.slice(i + times * length, i + (times + 1) * length))) times++;
+      if (times > 1 && times * length > (best?.count ?? 0)) best = { block: repeat(times, ...part), count: times * length };
+    }
+    result.push(best?.block ?? blocks[i]);
+    i += best?.count ?? 1;
+  }
+  return result;
+}
+
+// Nur wenn danach genau derselbe Text entsteht, bleibt das Training gleich.
+function rebuild(workout) {
+  const inner = workout.blocks.map((b) => (b.type === 'repeat' ? { ...b, blocks: findRamps(b.blocks) } : b));
+  const result = { ...workout, blocks: findRepeats(findRamps(inner)) };
+  return toText(result) === toText(workout) ? result : workout;
+}
 
 // Liest das Textformat der App. Alles Unbekannte ergibt null, damit nichts verloren geht.
 export function parseText(text) {
@@ -88,10 +133,10 @@ export function parseText(text) {
     (group?.blocks ?? blocks).push(block);
   }
   if (!unit) return null;
-  return { target: unit === '% LTHR' ? 'HR' : 'POWER', unit: unit === 'w' ? 'W' : '%', blocks };
+  return rebuild({ target: unit === '% LTHR' ? 'HR' : 'POWER', unit: unit === 'w' ? 'W' : '%', blocks });
 }
 
-// Bevorzugt die gemerkte Fassung, weil nur sie Rampen und verschachtelte Wiederholungen kennt.
+// Bevorzugt die gemerkte Fassung, weil nur sie die Blöcke ganz genau kennt (z. B. Zahlen in Bezeichnungen).
 // Wurde der Eintrag in Intervals.icu geändert, zählt der Text aus dem Kalender.
 export function restoreWorkout(event, links) {
   const uid = findUid(event, links) ?? newUid();

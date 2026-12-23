@@ -133,3 +133,17 @@ details[open] summary { margin-bottom: .5rem; }
 #calendar-list .what .bad { color: var(--bad); }
 #calendar-message { margin: 0 0 .75rem; }
 .move { grid-template-columns: 1fr auto; }
+
+/* --- Eigene Trainings --- */
+#own { padding: 0 .7rem; }
+#own h3, .group, #library-save h3 { margin: 0; font-size: 1rem; }
+.group { padding: 1rem .7rem .5rem; }
+#library-save h3 { margin-bottom: .5rem; }
+#own-note, #library-linked { margin: .1rem 0 .5rem; }
+#own-note:empty, #library-linked:empty { display: none; }
+#own-message { margin: 0 0 .5rem; }
+#own-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+#own-list li { display: grid; grid-template-columns: 1fr auto; gap: .5rem; align-items: center; }
+#own-list .what { padding: .35rem .7rem; }
+#own-list .variant { overflow-wrap: anywhere; }
+#library-save { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
