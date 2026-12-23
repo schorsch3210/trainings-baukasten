@@ -15,6 +15,12 @@ export function libraryBody(workout, folderId) {
   return { folder_id: folderId, type, name, target, description, carbs_per_hour: workout.carbs === undefined ? null : Math.round(workout.carbs) };
 }
 
+// Umbenennen: alles andere wird unverändert mitgeschickt, damit nichts verloren geht.
+export function renameBody(entry, name) {
+  const { folder_id, type, target, description, carbs_per_hour = null } = entry;
+  return { folder_id, type, target, description, carbs_per_hour, name: name.trim() };
+}
+
 // Macht aus einem Bibliothekseintrag ein Training für den Baukasten. Es bekommt eine neue uid,
 // damit es keinen bestehenden Kalendereintrag ändert. null, wenn der Text nicht lesbar ist.
 export function fromLibrary(entry) {

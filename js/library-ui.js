@@ -3,7 +3,7 @@ import * as api from './api.js';
 import { getWorkout, loadWorkout, setLibraryId } from './builder.js';
 import { getKey, h, run, show } from './dom.js';
 import { formatDuration } from './edit.js';
-import { FOLDER, findFolder, fromLibrary, libraryBody, nameTaken, sortEntries } from './library.js';
+import { FOLDER, findFolder, fromLibrary, libraryBody, nameTaken, renameBody, sortEntries } from './library.js';
 import { estimateLoad, totalSeconds } from './model.js';
 
 const $ = (id) => document.getElementById(id);
@@ -87,11 +87,57 @@ function row(entry) {
     load && `${workout.target === 'HR' ? '~' : ''}${load.tss} TSS`,
     workout.target === 'HR' ? 'nach Puls' : 'nach Watt',
   ].filter(Boolean).join(' · ');
-  return h('li', {},
+  const item = h('li', {},
     workout
       ? h('button', { type: 'button', class: 'small variant', onclick: () => open(entry) }, h('strong', {}, entry.name), h('span', {}, details))
       : h('div', { class: 'what' }, h('strong', {}, entry.name), h('span', {}, 'In Intervals.icu verändert, deshalb hier nicht ladbar.')),
+    h('button', { type: 'button', class: 'small', 'aria-label': `„${entry.name}“ umbenennen`, onclick: () => item.replaceWith(renameRow(entry)) }, 'Umbenennen'),
     h('button', { type: 'button', class: 'small', 'aria-label': `„${entry.name}“ löschen`, onclick: (e) => remove(entry, e.currentTarget) }, 'Löschen'));
+  return item;
+}
+
+// Zeile mit Eingabefeld. Eingabetaste speichert, Escape bricht ab.
+function renameRow(entry) {
+  const input = h('input', { type: 'text', value: entry.name, maxlength: 80, autocomplete: 'off', 'aria-label': 'Neuer Name' });
+  const save = h('button', { type: 'submit', class: 'small' }, 'Speichern');
+  const cancel = () => {
+    show('own-message', '');
+    const item = row(entry);
+    form.parentElement.replaceWith(item);
+    item.querySelector('[aria-label$="umbenennen"]').focus();
+  };
+  const form = h('form', {
+    class: 'rename',
+    onsubmit: (e) => { e.preventDefault(); if (!save.disabled) run(save, 'own-message', () => rename(entry, input.value)); },
+    onkeydown: (e) => { if (e.key === 'Escape') { e.preventDefault(); cancel(); } },
+  }, input, save, h('button', { type: 'button', class: 'small', onclick: cancel }, 'Abbrechen'));
+  queueMicrotask(() => { input.focus(); input.select(); });
+  return h('li', { class: 'renaming' }, form);
+}
+
+async function rename(entry, value) {
+  const name = value.trim();
+  if (!name) throw new Error('Bitte einen Namen eingeben.');
+  if (name === entry.name) { renderList(); return; }
+  show('own-message', 'Speichere …');
+  // Den neuesten Stand holen, vielleicht wurde am anderen Gerät etwas geändert.
+  const latest = sortEntries(await api.listWorkouts(getKey(), folder.id));
+  const current = latest.find((e) => e.id === entry.id);
+  if (!current) throw new Error('Das Training gibt es in Intervals.icu nicht mehr.');
+  if (nameTaken(name, latest, entry.id)) throw new Error(`„${name}“ gibt es in „Eigene Trainings“ schon. Bitte nimm einen anderen Namen.`);
+  const saved = await api.updateWorkout(getKey(), entry.id, renameBody(current, name));
+
+  entries = sortEntries([...latest.filter((e) => e.id !== entry.id), { ...current, ...saved }]);
+  // Ist das Training gerade offen, bekommt es denselben Namen. Einen selbst geänderten Namen lassen wir stehen.
+  const opened = getWorkout();
+  if (opened.libraryId === entry.id && opened.name.trim() === entry.name.trim()) {
+    $('name').value = name;
+    $('name').dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  renderList();
+  updateLibrary();
+  if (saved.moving_time !== current.moving_time) show('own-message', `„${name}“ umbenannt. Die Dauer hat sich dabei aber geändert. Bitte sieh dir das Training in Intervals.icu an.`, 'bad');
+  else show('own-message', `„${entry.name}“ heisst jetzt „${name}“.`, 'good');
 }
 
 function open(entry) {

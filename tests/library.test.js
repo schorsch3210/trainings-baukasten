@@ -53,3 +53,9 @@ test('Ordner finden, Namen prüfen, sortieren', () => {
 test('fehlerhafte Trainings werden nicht gespeichert', () => {
   assert.throws(() => lib.libraryBody({ name: '', target: 'POWER', unit: '%', blocks: [] }, 1), /Namen/);
 });
+
+test('umbenennen ändert nur den Namen', () => {
+  const entry = { id: 3, folder_id: 1, type: 'Ride', name: 'Alt', target: 'POWER', description: '- 10m 60%', carbs_per_hour: 40, moving_time: 600 };
+  assert.deepEqual(lib.renameBody(entry, '  Neu '), { folder_id: 1, type: 'Ride', name: 'Neu', target: 'POWER', description: '- 10m 60%', carbs_per_hour: 40 });
+  assert.equal(lib.renameBody({ ...entry, carbs_per_hour: undefined }, 'Neu').carbs_per_hour, null);
+});

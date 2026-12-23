@@ -75,7 +75,7 @@ Jeder Schritt endet mit einem Test und einem Commit.
 - [ ] **Kickr mit Puls-Training:** Wie verhält er sich ohne Wattziel?
 - [ ] **Beispieltraining (21 min) auf dem ROAM:** Stimmen Stufen, Wiederholungen und Trittfrequenz?
 - [ ] **Kalender mit echtem Konto:** Senden, ändern, verschieben und löschen. Kommt die Änderung auch auf dem ROAM an?
-- [ ] **Eigene Trainings mit echtem Konto:** Speichern, laden, ändern und löschen. In Intervals.icu
+- [ ] **Eigene Trainings mit echtem Konto:** Speichern, laden, ändern, umbenennen und löschen. In Intervals.icu
   liegen sie im Ordner „Trainings-Baukasten“ (nicht umbenennen, sonst findet die App ihn nicht).
   Ob sie am Handy erscheinen, zeigt sich nach Schritt 8. Bleibt ein eigener Kohlenhydrat-Wert erhalten,
   und verschwindet er wieder, wenn man ihn löscht?

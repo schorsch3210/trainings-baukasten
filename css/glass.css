@@ -60,6 +60,7 @@
 [data-design=glass] option { color: #14202b; background: #fff; }
 [data-design=glass] button { border-radius: 2rem; }
 [data-design=glass] button.secondary, [data-design=glass] button.small { color: var(--text); background: light-dark(#ffffff80, #ffffff1a); border-color: var(--line); }
+[data-design=glass] .rename [type=submit] { color: var(--on-accent); background: var(--accent); }
 [data-design=glass] button.variant { border-radius: 1.1rem; }
 [data-design=glass] .add { margin-top: .8rem; }
 [data-design=glass] .add button { flex: 1 1 auto; background: var(--glass); }
