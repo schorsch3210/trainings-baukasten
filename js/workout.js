@@ -27,7 +27,7 @@ export function checkSetup(athlete) {
     item('Maximalpuls', ride?.max_hr, `${ride?.max_hr} bpm`, 'Fehlt. Nur für Puls-Trainings nötig.'),
     item('Pulszonen', ride?.hr_zones?.length, `${ride?.hr_zones?.length} Zonen`, 'Fehlen. Nur für Puls-Trainings nötig.'),
     item('Radcomputer / Uhr verbunden', connected.length, `Ja, ${names(connected)}`, 'Weder Wahoo noch Garmin gefunden. In den Intervals.icu-Einstellungen verbinden.'),
-    item('Trainings an Gerät senden', sending.length, `Eingeschaltet für ${names(sending)}`, `Ausgeschaltet. In den Intervals.icu-Einstellungen bei ${names(connected) || 'deinem Gerät'} "Upload planned workouts" ankreuzen.`),
+    item('Trainings an Gerät senden', sending.length, `Eingeschaltet für ${names(sending)}`, `Ausgeschaltet. In den Intervals.icu-Einstellungen bei ${names(connected) || 'deinem Gerät'} „Geplante Trainingseinheiten hochladen“ (englisch: „Upload planned workouts“) ankreuzen.`),
   ];
 }
 
