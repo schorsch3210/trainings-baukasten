@@ -4,6 +4,7 @@ Stand: 23.12.2026. Schritt 1: Übertragung zum Wahoo klappt, Fahrt auf dem Kickr
 Schritt 2: Trainingsmodell gebaut. Schritt 3: Baukasten gebaut.
 Schritt 4: Vorlagen gebaut. Schritt 5: Kalender gebaut, echter Test noch offen.
 Schritt 6: Eigene Trainings gebaut, echter Test noch offen. Schritt 7: Kohlenhydrate gebaut.
+Schritt 8: Online unter https://schorsch3210.github.io/trainings-baukasten/, Test am Handy noch offen.
 
 ## Ziel
 
@@ -79,7 +80,7 @@ Jeder Schritt endet mit einem Test und einem Commit.
 - [ ] **Zeitplan in der Beschreibung:** Einmal mit Häkchen senden. Stimmen Blöcke und Dauer in
   Intervals.icu weiterhin, und ist der Text dort oder auf dem ROAM lesbar?
 
-Spätestens vor Schritt 8 (Veröffentlichen) erledigen.
+- [ ] **App am Handy:** Verbinden, eigenes Training vom PC laden, Training senden.
 
 ## Mögliche Erweiterungen (erst prüfen, ob sinnvoll)
 

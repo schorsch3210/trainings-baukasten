@@ -28,7 +28,7 @@ deshalb die Zone immer auch als Text zeigen.
 
 - Den Intervals.icu-Schlüssel nie in Code, Commits, Logs oder URLs schreiben. Er liegt nur
   im `localStorage` des Browsers, und der Nutzer gibt ihn selbst ein.
-- Das Repository wird voraussichtlich öffentlich: keine persönlichen Daten einchecken.
+- Das Repository ist öffentlich: keine persönlichen Daten einchecken.
 
 ## Fachliche Regeln
 
@@ -41,3 +41,5 @@ deshalb die Zone immer auch als Text zeigen.
 
 - App starten: Doppelklick auf `start.bat` oder `node scripts/server.mjs`, dann http://localhost:5173
 - Tests: `node --test`
+- Veröffentlichen: `git push`. GitHub Pages stellt `main` nach etwa einer Minute online:
+  https://schorsch3210.github.io/trainings-baukasten/
