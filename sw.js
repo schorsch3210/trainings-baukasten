@@ -2,7 +2,8 @@
 // ohne Internet die zuletzt geladene. Anfragen an Intervals.icu werden nie angefasst oder gespeichert.
 const CACHE = 'app';
 const FILES = [
-  './', 'manifest.webmanifest', 'css/style.css', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  './', 'manifest.webmanifest', 'css/style.css', 'css/glass.css', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'fonts/manrope.woff2', 'images/berge-dunkel.jpg', 'images/berge-hell.jpg',
   'js/api.js', 'js/app.js', 'js/builder.js', 'js/calendar.js', 'js/carbs-ui.js', 'js/carbs.js', 'js/dom.js', 'js/edit.js',
   'js/library-ui.js', 'js/library.js', 'js/model.js', 'js/plan.js', 'js/profile.js', 'js/shell.js', 'js/templates.js',
   'js/theme.js', 'js/workout.js',

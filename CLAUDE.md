@@ -20,8 +20,11 @@ Intervals.icu-Kalender und von dort zum Wahoo ROAM. Schritte und Entscheidungen:
 Aufbau: `js/model.js` (Training, Prüfung, Textformat), `js/edit.js` (Bearbeiten, Zonen, Texte),
 `js/templates.js` (Vorlagen), `js/builder.js` und `js/profile.js` (Oberfläche, Grafik), `js/plan.js` und `js/calendar.js` (Kalender),
 `js/library.js` und `js/library-ui.js` (Eigene Trainings, Ordner „Trainings-Baukasten“ in Intervals.icu),
-`js/carbs.js` und `js/carbs-ui.js` (Kohlenhydrate), `js/app.js` (Verbindung), `js/theme.js` (Ansicht hell/dunkel), `js/shell.js` (untere Leiste
+`js/carbs.js` und `js/carbs-ui.js` (Kohlenhydrate), `js/app.js` (Verbindung), `js/theme.js` (Design und Ansicht hell/dunkel), `js/shell.js` (untere Leiste
 am Handy, Installation), `sw.js` (Start ohne Internet; neue Dateien dort in `FILES` eintragen, ein Test prüft das). Jedes Training hat eine `uid`, über die Kalendereinträge wiedererkannt werden.
+Zwei Designs, wählbar unter „Mehr“: „Klassisch“ (`css/style.css`, Grundlage für beide) und „Glas“
+(`css/glass.css`, nur Ergänzungen unter `[data-design=glass]`, Standard). Beide bei Änderungen prüfen.
+Herkunft von Fotos und Schrift: `LIZENZEN.md`.
 Farben in `css/style.css` entsprechen Intervals.icu (Wunsch des Nutzers). Zone 1 und 2 sind sich ähnlich,
 deshalb die Zone immer auch als Text zeigen.
 

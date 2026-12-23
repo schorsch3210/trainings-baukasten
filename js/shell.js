@@ -18,6 +18,7 @@ export function showTab(name, { top = false } = {}) {
 
 export function initShell() {
   for (const b of buttons) b.addEventListener('click', () => showTab(b.dataset.tab));
+  document.getElementById('to-calendar').addEventListener('click', () => showTab('calendar', { top: true }));
 
   // Chrome und Edge melden, wenn die App installiert werden kann.
   const install = document.getElementById('install');

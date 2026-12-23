@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src https://intervals.icu; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src https://intervals.icu; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Trainings-Baukasten</title>
   <meta name="theme-color" content="#f4f4fa">
@@ -12,6 +12,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/glass.css">
   <script src="js/theme.js"></script>
   <script type="module" src="js/app.js"></script>
 </head>
@@ -19,13 +20,10 @@
   <main>
     <header>
       <h1>Trainings-Baukasten</h1>
-      <label class="theme" data-view="more"><span>Ansicht</span>
-        <select id="theme" autocomplete="off">
-          <option value="auto">Automatisch</option>
-          <option value="light">Hell</option>
-          <option value="dark">Dunkel</option>
-        </select>
-      </label>
+      <button id="mode-toggle" type="button">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
     </header>
 
     <section id="login" hidden>
@@ -71,6 +69,7 @@
         <label><input type="radio" name="steering" value="HR"> Puls</label>
       </fieldset>
 
+      <div id="overview">
       <dl class="stats">
         <div><dt>Dauer</dt><dd id="duration"></dd></div>
         <div><dt>Belastung (TSS)</dt><dd id="tss"></dd></div>
@@ -84,6 +83,7 @@
           <ul id="zones" aria-label="Zeit pro Zone"></ul>
         </div>
       </div>
+      </div>
 
       <ul id="errors" role="status"></ul>
       <ol id="blocks" class="blocks"></ol>
@@ -94,6 +94,7 @@
         <button type="button" class="secondary" data-add="intervals">+ Intervalle</button>
         <button type="button" class="secondary" data-add="cooldown">+ Ausfahren</button>
       </div>
+      <button id="to-calendar" type="button">In den Kalender</button>
 
       <div id="library-save" hidden>
         <h3>Zum Wiederverwenden speichern</h3>
@@ -149,6 +150,21 @@
       <p id="calendar-empty" class="note">Noch keine geplanten Trainings.</p>
     </section>
 
+    <section id="look" data-view="more">
+      <h2>Darstellung</h2>
+      <fieldset class="segments">
+        <legend>Design</legend>
+        <label><input type="radio" name="design" value="glass" autocomplete="off"><span>Glas</span></label>
+        <label><input type="radio" name="design" value="classic" autocomplete="off"><span>Klassisch</span></label>
+      </fieldset>
+      <fieldset class="segments">
+        <legend>Ansicht</legend>
+        <label><input type="radio" name="theme" value="auto" autocomplete="off"><span>Automatisch</span></label>
+        <label><input type="radio" name="theme" value="light" autocomplete="off"><span>Hell</span></label>
+        <label><input type="radio" name="theme" value="dark" autocomplete="off"><span>Dunkel</span></label>
+      </fieldset>
+    </section>
+
     <section id="connected" data-view="more" hidden>
       <details id="settings">
         <summary>Verbindung und Werte aus Intervals.icu</summary>
@@ -164,10 +180,10 @@
   </main>
 
   <nav id="tabs" aria-label="Bereiche">
-    <button type="button" data-tab="training" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6M9 20V9M14 20V4M19 20v-9"/></svg>Training</button>
-    <button type="button" data-tab="carbs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3zM8 12h8"/></svg>Verpflegung</button>
-    <button type="button" data-tab="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Kalender</button>
-    <button type="button" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Mehr</button>
+    <button type="button" data-tab="training" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6M9 20V9M14 20V4M19 20v-9"/></svg><span>Training</span></button>
+    <button type="button" data-tab="carbs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3zM8 12h8"/></svg><span>Verpflegung</span></button>
+    <button type="button" data-tab="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Kalender</span></button>
+    <button type="button" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Mehr</span></button>
   </nav>
 </body>
 </html>

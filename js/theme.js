@@ -1,27 +1,41 @@
-// Helle oder dunkle Ansicht. Wird vor dem Anzeigen der Seite geladen, damit nichts aufblitzt.
+// Design (Glas oder Klassisch) und Ansicht (automatisch, hell, dunkel).
+// Wird vor dem Anzeigen der Seite geladen, damit nichts aufblitzt.
 (() => {
-  const KEY = 'theme';
   const root = document.documentElement;
-  const saved = localStorage.getItem(KEY);
   const system = window.matchMedia('(prefers-color-scheme: dark)');
-  const current = ['light', 'dark'].includes(saved) ? saved : 'auto';
-  root.dataset.theme = current;
+  const OPTIONS = { design: ['glass', 'classic'], theme: ['auto', 'light', 'dark'] }; // jeweils zuerst der Standard
+  const BAR = { glass: { light: '#b4cde4', dark: '#262c3b' }, classic: { light: '#f4f4fa', dark: '#141018' } };
 
-  // Farbe der Statusleiste am Handy
-  const paintBar = () => {
-    const dark = root.dataset.theme === 'dark' || (root.dataset.theme === 'auto' && system.matches);
-    document.querySelector('meta[name=theme-color]').content = dark ? '#141018' : '#f4f4fa';
-  };
-  paintBar();
-  system.addEventListener('change', paintBar);
+  // Hält fest, was gerade wirklich zu sehen ist, und passt die Statusleiste am Handy an.
+  function update() {
+    const { theme, design } = root.dataset;
+    const dark = theme === 'dark' || (theme === 'auto' && system.matches);
+    root.dataset.mode = dark ? 'dark' : 'light';
+    document.querySelector('meta[name=theme-color]').content = BAR[design][root.dataset.mode];
+    document.getElementById('mode-toggle')?.setAttribute('aria-label', dark ? 'Zur hellen Ansicht wechseln' : 'Zur dunklen Ansicht wechseln');
+    for (const input of document.querySelectorAll('input[name=design], input[name=theme]')) {
+      input.checked = root.dataset[input.name] === input.value;
+    }
+  }
+
+  function choose(name, value) {
+    root.dataset[name] = value;
+    localStorage.setItem(name, value);
+    update();
+  }
+
+  for (const [name, values] of Object.entries(OPTIONS)) {
+    const saved = localStorage.getItem(name);
+    root.dataset[name] = values.includes(saved) ? saved : values[0];
+  }
+  update();
+  system.addEventListener('change', update);
 
   document.addEventListener('DOMContentLoaded', () => {
-    const select = document.getElementById('theme');
-    select.value = current;
-    select.addEventListener('change', () => {
-      root.dataset.theme = select.value;
-      localStorage.setItem(KEY, select.value);
-      paintBar();
-    });
+    update();
+    document.getElementById('mode-toggle').addEventListener('click', () => choose('theme', root.dataset.mode === 'dark' ? 'light' : 'dark'));
+    for (const input of document.querySelectorAll('input[name=design], input[name=theme]')) {
+      input.addEventListener('change', () => choose(input.name, input.value));
+    }
   });
 })();

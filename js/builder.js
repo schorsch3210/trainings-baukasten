@@ -215,7 +215,7 @@ function blockItem(block, path) {
   const item = h('li', { class: `block ${block.type} ${isOpen ? 'open' : ''}`, 'data-path': path.join('.') }, toggle);
 
   if (block.type === 'repeat') {
-    toggle.append(h('span', { class: 'number' }, number), h('span', { class: 'what' }));
+    toggle.append(h('span', { class: 'number' }, number), h('span', { class: 'what' }), h('span', { class: 'time glass' }));
     if (isOpen) {
       item.append(
         h('div', { class: 'editor' }, field('Anzahl Wiederholungen', shown(block.times), {
@@ -228,7 +228,7 @@ function blockItem(block, path) {
       h('ol', { class: 'blocks' }, block.blocks.map((b, i) => blockItem(b, [...path, i]))),
       h('button', { type: 'button', class: 'small add-inside', onclick: () => add('block', path) }, '+ Block in dieser Wiederholung'));
   } else {
-    toggle.append(h('span', { class: 'number' }, number), h('span', { class: 'chip' }), h('span', { class: 'what' }));
+    toggle.append(h('span', { class: 'number' }, number), h('span', { class: 'chip' }), h('span', { class: 'what' }), h('span', { class: 'time glass' }));
     if (isOpen) item.append(editor(path, block), actionButtons(path, block));
   }
   return item;
@@ -290,6 +290,8 @@ function refresh() {
   for (const item of document.querySelectorAll('#blocks [data-path]')) {
     const block = edit.getAt(workout.blocks, item.dataset.path.split('.').map(Number));
     const what = item.querySelector(':scope > .summary .what');
+    const seconds = totalSeconds({ blocks: [block] });
+    item.querySelector(':scope > .summary .time').textContent = seconds > 0 ? edit.formatDuration(seconds) : '–';
     if (block.type === 'repeat') {
       what.replaceChildren(h('strong', {}, `${shown(block.times) || '?'} × wiederholen`));
       continue;
@@ -299,9 +301,13 @@ function refresh() {
     const known = !needsFtp && Number.isFinite(middle);
     const zone = !known ? 1 : edit.zoneOf(edit.toPercent(middle, workout, ride?.ftp), bounds);
     item.querySelector(':scope > .summary .chip').className = `chip zone-${zone}`;
+    const goal = edit.describeTarget(block, workout, ride).replace(/ (?=%|W|bpm)/g, '\u00a0');
+    // Beide Designs zeigen dasselbe, nur anders angeordnet.
     what.replaceChildren(
-      h('strong', {}, `${edit.formatDuration(block.seconds)} · ${edit.describeTarget(block, workout, ride).replace(/ (?=%|W|bpm)/g, '\u00a0')}`),
-      h('span', {}, [known && `Zone ${zone}`, block.label, edit.describeCadence(block)].filter(Boolean).join(' · ')));
+      h('strong', { class: 'glass' }, block.label || (known ? `Zone ${zone}` : 'Block')),
+      h('span', { class: 'glass' }, [goal, known && block.label && `Zone ${zone}`, edit.describeCadence(block)].filter(Boolean).join(' · ')),
+      h('strong', { class: 'classic' }, `${edit.formatDuration(block.seconds)} · ${goal}`),
+      h('span', { class: 'classic' }, [known && `Zone ${zone}`, block.label, edit.describeCadence(block)].filter(Boolean).join(' · ')));
   }
 
   const load = errors.length ? null : estimateLoad(workout, ride?.ftp);

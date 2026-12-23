@@ -7,7 +7,7 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('alle Dateien der App sind für den Start ohne Internet vorgemerkt', () => {
   const listed = read('sw.js').match(/FILES = \[([\s\S]*?)\]/)[1].match(/'[^']+'/g).map((s) => s.slice(1, -1));
-  const needed = ['./', 'manifest.webmanifest', ...['css', 'icons', 'js'].flatMap((dir) => readdirSync(new URL(dir, root)).map((f) => `${dir}/${f}`))];
+  const needed = ['./', 'manifest.webmanifest', ...['css', 'fonts', 'icons', 'images', 'js'].flatMap((dir) => readdirSync(new URL(dir, root)).map((f) => `${dir}/${f}`))];
   assert.deepEqual([...listed].sort(), needed.sort());
 });
 

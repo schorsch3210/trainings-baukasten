@@ -1,0 +1,102 @@
+/* Design „Glas“: Milchglas über einem Bergfoto. Gilt nur, wenn es unter „Mehr“ gewählt ist.
+   Farben und Aufbau des Designs „Klassisch“ stehen in style.css. */
+@font-face { font-family: Manrope; src: url(../fonts/manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+[data-design=glass] {
+  --glass: light-dark(rgb(255 255 255 / .68), rgb(20 23 28 / .58));
+  --text: light-dark(#14202b, #ffffff);
+  --muted: light-dark(#2c3a48, #ffffffd0);
+  --line: light-dark(#14202b2e, #ffffff33);
+  --accent: light-dark(#14202b, #ffffff);
+  --on-accent: light-dark(#ffffff, #161616);
+  --bg: light-dark(#ffffff85, #0000004d);
+  --card: transparent;
+  --good: light-dark(#0f5c20, #8fe3a2);
+  --bad: light-dark(#a80033, #ffb3bf);
+  background: light-dark(#cfdeec, #141a26);
+}
+[data-design=glass] body { background: none; font-family: Manrope, system-ui, sans-serif; }
+[data-design=glass] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / .35)), url(../images/berge-hell.jpg) center / cover;
+}
+[data-design=glass][data-mode=dark] body::before {
+  background: linear-gradient(rgb(8 13 20 / .55), rgb(8 13 20 / .3) 45%, rgb(8 13 20 / .5)), url(../images/berge-dunkel.jpg) center / cover;
+}
+
+/* Milchglas-Flächen. Der Baukasten selbst ist durchsichtig, seine Teile sind eigene Karten. */
+[data-design=glass] section:not(#builder),
+[data-design=glass] :is(#overview, #blocks, #templates, .choice, #library-save, #errors, #mode-toggle, #tabs) {
+  background: var(--glass); border: 1px solid light-dark(#ffffffb0, #ffffff2e);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);
+}
+[data-design=glass] section { border-radius: 1.75rem; padding: 1.15rem; }
+[data-design=glass] #builder { background: none; border: 0; padding: 0; }
+[data-design=glass] :is(#overview, .choice, #library-save) { border-radius: 1.75rem; padding: 1.1rem; margin: .8rem 0 0; }
+[data-design=glass] .choice { justify-content: space-between; border-radius: 1.5rem; padding: .3rem 1.1rem; }
+[data-design=glass] .choice legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-design=glass] #templates { border-radius: 1.5rem; margin: .3rem 0 .8rem; }
+[data-design=glass] #templates summary { padding: .8rem 1.1rem; }
+[data-design=glass] :is(#own, .group, #template-list) { padding-inline: 1.1rem; }
+[data-design=glass] #errors { border-radius: 1.25rem; padding: .8rem 1rem .8rem 2rem; margin: .8rem 0 0; }
+[data-design=glass] #errors:empty { display: none; }
+
+/* Schrift */
+[data-design=glass] header h1 { font-size: 1rem; font-weight: 600; }
+[data-design=glass] h2 { font-weight: 500; }
+[data-design=glass] #builder .note { color: var(--text); }
+[data-design=glass] #builder label[for=name] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-design=glass] #name { font-size: 1.7rem !important; font-weight: 300; letter-spacing: -.02em; padding: .1rem .1rem .3rem; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; text-overflow: ellipsis; }
+[data-design=glass] .stats { margin: 0 0 .9rem; }
+[data-design=glass] .stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+[data-design=glass] .stats dt { font-size: .78rem; }
+[data-design=glass] .stats dd { font-size: 1.95rem; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
+
+/* Bedienelemente */
+[data-design=glass] :is(input:not([type=radio], [type=checkbox]), select) { border-radius: .9rem; }
+[data-design=glass] option { color: #14202b; background: #fff; }
+[data-design=glass] button { border-radius: 2rem; }
+[data-design=glass] button.secondary, [data-design=glass] button.small { color: var(--text); background: light-dark(#ffffff80, #ffffff1a); border-color: var(--line); }
+[data-design=glass] button.variant { border-radius: 1.1rem; }
+[data-design=glass] .add { margin-top: .8rem; }
+[data-design=glass] .add button { flex: 1 1 auto; background: var(--glass); }
+[data-design=glass] #to-calendar { width: 100%; margin-top: .6rem; }
+[data-design=glass] #carbs-times li { border-radius: 1rem; }
+
+/* Blöcke: ruhige Liste mit Zonenpunkt, Dauer steht rechts */
+.glass, #to-calendar { display: none; }
+[data-design=glass] .classic { display: none; }
+[data-design=glass] .glass { display: block; }
+[data-design=glass] #blocks { gap: 0; margin-top: .8rem; padding: .3rem 1.1rem; border-radius: 1.75rem; }
+[data-design=glass] #blocks:empty { display: none; }
+[data-design=glass] .block { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+[data-design=glass] #blocks > .block:first-child { border-top: 0; }
+[data-design=glass] .block.repeat { padding: 0 0 .6rem; }
+[data-design=glass] .block .blocks { gap: 0; margin-left: 1.4rem; }
+[data-design=glass] .add-inside { margin-left: 1.4rem; }
+[data-design=glass] .summary { padding: .5rem 0; border-radius: .75rem; }
+[data-design=glass] .summary .number { display: none; }
+[data-design=glass] .summary .what { flex: 1; }
+[data-design=glass] .summary .time { flex: none; font-variant-numeric: tabular-nums; }
+[data-design=glass] .chip { border-radius: 50%; }
+[data-design=glass] .editor, [data-design=glass] .actions { padding-inline: 0; }
+
+/* Grafik */
+[data-design=glass] .bar { rx: 3px; }
+[data-design=glass] .axis { stroke: none; }
+[data-design=glass] .reference { stroke: var(--text); opacity: .8; }
+[data-design=glass] .reference-label { stroke: none; }
+[data-design=glass] .tick { fill: var(--muted); }
+
+@media (max-width: 47.99rem) {
+  [data-design=glass] main { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+  [data-design=glass] #to-calendar { display: block; }
+  [data-design=glass] #tabs { background: light-dark(rgb(255 255 255 / .8), rgb(20 23 28 / .78)); inset: auto .9rem calc(.8rem + env(safe-area-inset-bottom)); height: 4rem; padding: 0; align-items: center; border-radius: 2rem; }
+  [data-design=glass] #tabs button { width: 3rem; height: 3rem; min-height: 0; padding: 0; place-content: center; justify-self: center; border-radius: 50%; color: var(--text); }
+  [data-design=glass] #tabs button[aria-current] { color: var(--on-accent); background: var(--accent); }
+  [data-design=glass] #tabs span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* Wer am Gerät weniger Transparenz einstellt, bekommt deckende Flächen. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-design=glass] { --glass: light-dark(#f3f7fb, #1b212c); }
+}
