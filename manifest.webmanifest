@@ -1,7 +1,7 @@
 {
-  "name": "Trainings-Baukasten",
-  "short_name": "Baukasten",
-  "description": "Radtrainings zusammenstellen und in den Intervals.icu-Kalender senden.",
+  "name": "Workout-Planer",
+  "short_name": "Workout-Planer",
+  "description": "Radtrainings für den Smarttrainer bauen, planen und an den Radcomputer senden.",
   "lang": "de",
   "id": "./",
   "start_url": "./",

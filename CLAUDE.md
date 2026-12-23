@@ -1,4 +1,7 @@
-# Trainings-Baukasten für Intervals.icu und Wahoo
+# Workout-Planer für Intervals.icu und Wahoo
+
+Früher „Trainings-Baukasten“. Repository, Internetadresse, der Ordner „Trainings-Baukasten“ in Intervals.icu
+und die Kennung `baukasten-` behalten den alten Namen, sonst gehen gespeicherte Trainings verloren.
 
 Web-App zum Zusammenstellen von Radtrainings für den Smarttrainer. Trainings gehen in den
 Intervals.icu-Kalender und von dort zum Wahoo ROAM. Schritte und Entscheidungen: `PLAN.md`.

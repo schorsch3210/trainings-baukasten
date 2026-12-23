@@ -42,7 +42,8 @@
 [data-design=glass] #errors:empty { display: none; }
 
 /* Schrift */
-[data-design=glass] header h1 { font-size: 1rem; font-weight: 600; }
+[data-design=glass] header h1 { font-size: 1.15rem; font-weight: 600; }
+[data-design=glass] .tagline { color: var(--text); }
 [data-design=glass] h2 { font-weight: 500; }
 [data-design=glass] #builder .note { color: var(--text); }
 [data-design=glass] #builder label[for=name] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
