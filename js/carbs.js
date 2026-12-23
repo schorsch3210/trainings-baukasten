@@ -4,19 +4,29 @@ import { estimateLoad, flatten, totalSeconds } from './model.js';
 
 const MIN = 60;
 
-// Gramm pro Stunde nach Dauer: [locker, mittel, hart]
+// Stützwerte in Gramm pro Stunde. Dazwischen steigen die Werte gleichmässig an.
+const INTENSITIES = [65, 77, 87]; // locker, mittel, hart
 const TABLE = [
-  { below: 60, grams: [0, 0, 0] },
-  { below: 90, grams: [20, 30, 40] },
-  { below: 150, grams: [30, 45, 60] },
-  { below: 181, grams: [45, 60, 60] },
-  { below: Infinity, grams: [60, 75, 90] },
+  [60, [20, 30, 40]],
+  [90, [25, 40, 50]],
+  [120, [30, 45, 60]],
+  [180, [45, 60, 75]],
+  [240, [60, 75, 90]],
 ];
 
+// Wert an der Stelle x zwischen den Punkten [x, y], ausserhalb gilt der äusserste Punkt.
+function between(points, x) {
+  const i = points.findIndex(([px]) => x <= px);
+  if (i < 0) return points.at(-1)[1];
+  if (i === 0) return points[0][1];
+  const [[x0, y0], [x1, y1]] = [points[i - 1], points[i]];
+  return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+}
+
 export function recommend(minutes, intensity) {
-  if (intensity < 60 && minutes < 90) return 0; // reine Erholungsfahrt
-  const level = intensity < 72 ? 0 : intensity < 82 ? 1 : 2;
-  return TABLE.find((row) => minutes < row.below).grams[level];
+  if (minutes < 60 || (intensity < 60 && minutes < 90)) return 0; // kurz oder reine Erholungsfahrt
+  const grams = between(INTENSITIES.map((level, k) => [level, between(TABLE.map(([m, row]) => [m, row[k]]), minutes)]), intensity);
+  return Math.round(grams / 5) * 5;
 }
 
 const EASY = { POWER: 75, HR: 85 }; // Prozent vom FTP bzw. Schwellenpuls

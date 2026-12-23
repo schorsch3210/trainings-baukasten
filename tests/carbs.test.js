@@ -12,15 +12,22 @@ const all = TEMPLATES.flatMap((t) => t.variants.map((v) => buildTemplate(t, v, {
 test('Empfehlung steigt mit Dauer und Intensität', () => {
   assert.equal(recommend(59, 95), 0);
   assert.equal(recommend(60, 50), 0);
-  assert.equal(recommend(75, 75), 30);
   assert.equal(recommend(120, 65), 30);
-  assert.equal(recommend(120, 85), 60);
-  assert.equal(recommend(240, 85), 90);
+  assert.equal(recommend(120, 77), 45);
+  assert.equal(recommend(120, 87), 60);
+  assert.equal(recommend(300, 95), 90);
   const minutes = [30, 60, 90, 150, 180, 181, 300];
   const levels = [50, 65, 75, 85];
   for (const [i, m] of minutes.entries()) for (const [k, l] of levels.entries()) {
     if (i) assert.ok(recommend(m, l) >= recommend(minutes[i - 1], l));
     if (k) assert.ok(recommend(m, l) >= recommend(m, levels[k - 1]));
+  }
+});
+
+test('Empfehlung steigt ab 60 Minuten ohne grosse Sprünge, in runden Werten', () => {
+  for (let i = 60; i <= 100; i++) for (let m = 61; m <= 300; m++) {
+    assert.ok(recommend(m, i) - recommend(m - 1, i) <= 5);
+    assert.equal(recommend(m, i) % 5, 0);
   }
 });
 

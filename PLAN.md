@@ -96,14 +96,16 @@ Spätestens vor Schritt 8 (Veröffentlichen) erledigen.
 
 ## Kohlenhydrate: Startwerte
 
-| Dauer | locker (unter 72 %) | mittel | hart (ab 82 %) |
+| Dauer | locker (65 %) | mittel (77 %) | hart (ab 87 %) |
 |---|---|---|---|
 | unter 60 min | nicht nötig | nicht nötig | nicht nötig |
-| 60 bis 90 min | 20 g/h | 30 g/h | 40 g/h |
-| 90 min bis 2,5 h | 30 g/h | 45 g/h | 60 g/h |
-| 2,5 bis 3 h | 45 g/h | 60 g/h | 60 g/h |
-| über 3 h | 60 g/h | 75 g/h | 90 g/h |
+| 60 min | 20 g/h | 30 g/h | 40 g/h |
+| 90 min | 25 g/h | 40 g/h | 50 g/h |
+| 2 h | 30 g/h | 45 g/h | 60 g/h |
+| 3 h | 45 g/h | 60 g/h | 75 g/h |
+| ab 4 h | 60 g/h | 75 g/h | 90 g/h |
 
+Dazwischen steigen die Werte gleichmässig an und werden auf 5 g gerundet.
 Die Prozentzahl ist die Intensität aus dem Baukasten. Reine Erholung unter 90 min: nichts.
 Über 60 g/h nur mit Glukose und Fruktose, hohe Mengen langsam steigern.
 Das sind allgemeine Richtwerte und keine medizinische Beratung.
