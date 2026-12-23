@@ -202,3 +202,8 @@ input, select { font-size: 1rem !important; } /* kleinere Schrift löst am iPhon
   #tabs button:focus-visible { outline-offset: -3px; }
   #tabs svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 }
+
+/* --- Copyright --- */
+footer { margin: 1.25rem 0 0; text-align: center; color: var(--muted); font-size: .85rem; }
+footer p { margin: 0; }
+footer a { color: inherit; display: inline-block; padding: .5rem 0; }

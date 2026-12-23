@@ -53,6 +53,8 @@
 [data-design=glass] .stats dt { font-size: .78rem; }
 [data-design=glass] .stats dd { font-size: 1.95rem; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
 
+[data-design=glass] footer { color: var(--text); }
+
 /* Bedienelemente */
 [data-design=glass] :is(input:not([type=radio], [type=checkbox]), select) { border-radius: .9rem; }
 [data-design=glass] option { color: #14202b; background: #fff; }

@@ -27,7 +27,7 @@ Aufbau: `js/model.js` (Training, Prüfung, Textformat), `js/edit.js` (Bearbeiten
 am Handy, Installation), `sw.js` (Start ohne Internet; neue Dateien dort in `FILES` eintragen, ein Test prüft das). Jedes Training hat eine `uid`, über die Kalendereinträge wiedererkannt werden.
 Zwei Designs, wählbar unter „Mehr“: „Klassisch“ (`css/style.css`, Grundlage für beide) und „Glas“
 (`css/glass.css`, nur Ergänzungen unter `[data-design=glass]`, Standard). Beide bei Änderungen prüfen.
-Herkunft von Fotos und Schrift: `LIZENZEN.md`.
+Herkunft von Fotos und Schrift: `LIZENZEN.md`. Copyright der App (keine offene Lizenz, Wunsch des Nutzers): `COPYRIGHT.md`.
 Farben in `css/style.css` entsprechen Intervals.icu (Wunsch des Nutzers). Zone 1 und 2 sind sich ähnlich,
 deshalb die Zone immer auch als Text zeigen.
 
