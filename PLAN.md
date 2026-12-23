@@ -84,6 +84,8 @@ Jeder Schritt endet mit einem Test und einem Commit.
 
 - [x] **App am Handy:** Verbinden klappt (laut Nutzer).
 - [ ] **App am Handy:** Installieren, eigenes Training vom PC laden, Training senden.
+- [ ] **Garmin (Test durch einen Radfreund):** Zeigt „Mehr“ die Verbindung an, und kommt ein kurzes Training auf dem Gerät an?
+  Die App erkennt Garmin an den Feldern `icu_garmin_training`, `icu_garmin_health` und `icu_garmin_upload_workouts`.
 
 ## Mögliche Erweiterungen (erst prüfen, ob sinnvoll)
 

@@ -70,18 +70,18 @@ async function send() {
     show('send-message', `${done} Intervals.icu hat die Blöcke aber nicht wie erwartet erkannt. Bitte sieh dir das Training dort an.`, 'bad');
     return;
   }
-  show('send-message', `${done} Prüfe die Weitergabe an Wahoo …`);
+  show('send-message', `${done} Prüfe die Weitergabe an dein Gerät …`);
   await new Promise((r) => setTimeout(r, 8000));
   let checked;
   try {
     checked = await api.getEvent(getKey(), event.id);
   } catch {
-    show('send-message', `${done} Ob es an Wahoo weitergegeben wurde, konnte nicht geprüft werden.`, 'bad');
+    show('send-message', `${done} Ob es an dein Gerät weitergegeben wurde, konnte nicht geprüft werden.`, 'bad');
     return;
   }
   const problem = pushErrorText(checked);
   if (problem) show('send-message', `${done} Die Weitergabe meldet aber: ${problem}`, 'bad');
-  else show('send-message', `${done} Kein Fehler gemeldet. Synchronisiere jetzt den ROAM.`, 'good');
+  else show('send-message', `${done} Kein Fehler gemeldet. Synchronisiere jetzt deinen Radcomputer oder deine Uhr.`, 'good');
 }
 
 // Zeigt an, ob das Training im Baukasten schon im Kalender steht.

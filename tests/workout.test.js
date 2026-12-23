@@ -29,3 +29,15 @@ test('Anmeldung und Fehlermeldungen', () => {
   assert.equal(authHeader('abc'), 'Basic ' + Buffer.from('API_KEY:abc').toString('base64'));
   assert.match(errorText(403), /Schlüssel/);
 });
+
+test('erkennt Wahoo und Garmin als Radcomputer / Uhr', () => {
+  const look = (athlete) => checkSetup(athlete).slice(-2).map((c) => [c.ok, c.text]);
+  assert.deepEqual(look({ wahoo_user_id: '1', wahoo_upload_workouts: true }), [[true, 'Ja, Wahoo'], [true, 'Eingeschaltet für Wahoo']]);
+  assert.deepEqual(look({ icu_garmin_training: true, icu_garmin_upload_workouts: true }), [[true, 'Ja, Garmin'], [true, 'Eingeschaltet für Garmin']]);
+  // Verbunden, aber Senden aus: Das Häkchen eines nicht verbundenen Geräts zählt nicht.
+  const off = look({ icu_garmin_health: true, wahoo_upload_workouts: true });
+  assert.equal(off[0][0], true);
+  assert.equal(off[1][0], false);
+  assert.match(off[1][1], /bei Garmin/);
+  assert.deepEqual(look({}).map((c) => c[0]), [false, false]);
+});
