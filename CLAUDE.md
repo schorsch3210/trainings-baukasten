@@ -31,6 +31,18 @@ Herkunft von Fotos und Schrift: `LIZENZEN.md`. Copyright der App (keine offene L
 Farben in `css/style.css` entsprechen Intervals.icu (Wunsch des Nutzers). Zone 1 und 2 sind sich ähnlich,
 deshalb die Zone immer auch als Text zeigen.
 
+## Gemeinsamer Editor mit dem Workout-Cockpit
+
+- Das Workout-Cockpit (Nachbarordner `Workout-Cockpit`) benutzt den Editor aus diesem Projekt mit.
+  Er wird nur hier gepflegt.
+- Betroffen sind `js/model.js`, `js/edit.js`, `js/templates.js`, `js/profile.js`, `js/builder.js`,
+  `css/style.css` und `css/glass.css`.
+- Nach Änderungen an diesen Dateien den Nutzer daran erinnern, dass das Cockpit einen Abgleich braucht:
+  im Ordner `Workout-Cockpit` `node scripts/planer.mjs` ausführen, dann dort testen und committen.
+  Das macht am besten der Cockpit-Chat.
+- Neue oder umbenannte Knöpfe und Felder im Abschnitt `builder` von `index.html` werden nicht
+  automatisch übernommen. Sie müssen im Cockpit von Hand ergänzt werden, deshalb ausdrücklich erwähnen.
+
 ## Sicherheit
 
 - Den Intervals.icu-Schlüssel nie in Code, Commits, Logs oder URLs schreiben. Er liegt nur
