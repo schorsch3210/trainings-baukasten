@@ -324,10 +324,9 @@ function refresh() {
 }
 
 function drawChart() {
+  $('chart').hidden = !profile.length; // zuerst einblenden, versteckt wäre die Breite 0
   const width = Math.floor($('profile').clientWidth);
-  const hasData = profile.length > 0 && width > 0;
-  $('chart').hidden = !profile.length;
-  if (!hasData) {
+  if (!profile.length || !width) {
     $('profile').replaceChildren();
     $('zones').replaceChildren();
     return;

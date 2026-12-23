@@ -17,7 +17,7 @@
 }
 [data-design=glass] body { background: none; font-family: Manrope, system-ui, sans-serif; }
 [data-design=glass] body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; will-change: transform; /* eigene Ebene: weniger Neuzeichnen beim Scrollen */
   background: linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / .35)), url(../images/berge-hell.jpg) center / cover;
 }
 [data-design=glass][data-mode=dark] body::before {
@@ -28,7 +28,7 @@
 [data-design=glass] section:not(#builder),
 [data-design=glass] :is(#overview, #blocks, #templates, .choice, #library-save, #errors, #mode-toggle, #tabs) {
   background: var(--glass); border: 1px solid light-dark(#ffffffb0, #ffffff2e);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 [data-design=glass] section { border-radius: 1.75rem; padding: 1.15rem; }
 [data-design=glass] #builder { background: none; border: 0; padding: 0; }
