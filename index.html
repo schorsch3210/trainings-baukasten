@@ -8,11 +8,21 @@
   <title>Trainings-Baukasten</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
   <main>
-    <h1>Trainings-Baukasten</h1>
+    <header>
+      <h1>Trainings-Baukasten</h1>
+      <label class="theme"><span>Ansicht</span>
+        <select id="theme" autocomplete="off">
+          <option value="auto">Automatisch</option>
+          <option value="light">Hell</option>
+          <option value="dark">Dunkel</option>
+        </select>
+      </label>
+    </header>
 
     <section id="login" hidden>
       <h2>Mit Intervals.icu verbinden</h2>

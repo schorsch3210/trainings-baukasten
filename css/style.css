@@ -149,3 +149,11 @@ details[open] summary { margin-bottom: .5rem; }
 #own-list .what { padding: .35rem .7rem; }
 #own-list .variant { overflow-wrap: anywhere; }
 #library-save { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+/* --- Ansicht hell/dunkel --- */
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; }
+header h1 { margin: 0; }
+.theme { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .9rem; }
+.theme select { width: auto; padding: .45rem; color: var(--text); background: var(--card); }
