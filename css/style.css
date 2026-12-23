@@ -1,14 +1,15 @@
+/* Farben wie in Intervals.icu (helles und dunkles Schema). */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f4f6f5, #14191a);
-  --card: light-dark(#ffffff, #1e2526);
-  --text: light-dark(#1a2223, #e8eeed);
-  --muted: light-dark(#566365, #a0adae);
-  --line: light-dark(#cfd7d6, #3a4647);
-  --accent: light-dark(#0b6b5d, #5cc9b5);
-  --on-accent: light-dark(#ffffff, #0d1f1c);
-  --good: light-dark(#1c6b35, #7fd49a);
-  --bad: light-dark(#a3291f, #ff9d92);
+  --bg: light-dark(#f4f4fa, #141018);
+  --card: light-dark(#ffffff, #242030);
+  --text: light-dark(#212121, #f0edf5);
+  --muted: light-dark(#5f5f6b, #aaa6b8);
+  --line: light-dark(#d3d3de, #443d55);
+  --accent: light-dark(#1976d2, #64b5f6);
+  --on-accent: light-dark(#ffffff, #141018);
+  --good: light-dark(#1b7a2b, #81c784);
+  --bad: light-dark(#c4003d, #ff8fa3);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -44,14 +45,15 @@ button:disabled { opacity: .55; cursor: wait; }
 }
 
 /* --- Baukasten --- */
+/* Zonenfarben von Intervals.icu. Zone 6 und 7 sind im Dunkelmodus aufgehellt, damit man sie sieht. */
 :root {
-  --z1: light-dark(#7b8794, #7f8c98);
-  --z2: light-dark(#0072dd, #1682db);
-  --z3: light-dark(#0e9254, #51b08a);
-  --z4: light-dark(#d0aa13, #816500);
-  --z5: light-dark(#c85d00, #d18743);
-  --z6: light-dark(#a6002e, #b34c4e);
-  --z7: light-dark(#af7afe, #9f83f6);
+  --z1: light-dark(#009e80, #009e80);
+  --z2: light-dark(#009e00, #009e00);
+  --z3: light-dark(#ffcb0e, #ffcb0e);
+  --z4: light-dark(#ff7f0e, #ff7f0e);
+  --z5: light-dark(#dd0447, #dd0447);
+  --z6: light-dark(#6633cc, #8a63e6);
+  --z7: light-dark(#504861, #8b809e);
 }
 .zone-1 { --zone: var(--z1); }
 .zone-2 { --zone: var(--z2); }

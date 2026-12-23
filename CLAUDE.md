@@ -21,7 +21,8 @@ Aufbau: `js/model.js` (Training, Prüfung, Textformat), `js/edit.js` (Bearbeiten
 `js/templates.js` (Vorlagen), `js/builder.js` und `js/profile.js` (Oberfläche, Grafik), `js/plan.js` und `js/calendar.js` (Kalender),
 `js/library.js` und `js/library-ui.js` (Eigene Trainings, Ordner „Trainings-Baukasten“ in Intervals.icu),
 `js/app.js` (Verbindung). Jedes Training hat eine `uid`, über die Kalendereinträge wiedererkannt werden.
-Die Zonenfarben in `css/style.css` sind auf Farbenblindheit geprüft.
+Farben in `css/style.css` entsprechen Intervals.icu (Wunsch des Nutzers). Zone 1 und 2 sind sich ähnlich,
+deshalb die Zone immer auch als Text zeigen.
 
 ## Sicherheit
 

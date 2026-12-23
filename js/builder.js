@@ -290,11 +290,12 @@ function refresh() {
     }
     const isRamp = block.type === 'ramp';
     const middle = isRamp ? (block.from + block.to) / 2 : (block.low + block.high) / 2;
-    const zone = needsFtp || !Number.isFinite(middle) ? 1 : edit.zoneOf(edit.toPercent(middle, workout, ride?.ftp), bounds);
+    const known = !needsFtp && Number.isFinite(middle);
+    const zone = !known ? 1 : edit.zoneOf(edit.toPercent(middle, workout, ride?.ftp), bounds);
     item.querySelector(':scope > .summary .chip').className = `chip zone-${zone}`;
     what.replaceChildren(
       h('strong', {}, `${edit.formatDuration(block.seconds)} · ${edit.describeTarget(block, workout, ride).replace(/ (?=%|W|bpm)/g, '\u00a0')}`),
-      h('span', {}, [block.label, edit.describeCadence(block)].filter(Boolean).join(' · ')));
+      h('span', {}, [known && `Zone ${zone}`, block.label, edit.describeCadence(block)].filter(Boolean).join(' · ')));
   }
 
   const load = errors.length ? null : estimateLoad(workout, ride?.ftp);
