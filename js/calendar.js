@@ -4,8 +4,9 @@ import { carbsForEvent } from './carbs-ui.js';
 import { getWorkout, loadWorkout, renewUid } from './builder.js';
 import { getKey, h, run, show } from './dom.js';
 import { formatDuration } from './edit.js';
-import { totalSeconds } from './model.js';
+import { totalSeconds, validate } from './model.js';
 import * as plan from './plan.js';
+import { showTab } from './shell.js';
 
 const LINKS = 'calendar-links';
 const OLD_LAST = 'test-event-id';
@@ -85,7 +86,11 @@ async function send() {
 
 // Zeigt an, ob das Training im Baukasten schon im Kalender steht.
 export function updateSendArea() {
-  const link = links[getWorkout().uid];
+  const workout = getWorkout();
+  const link = links[workout.uid];
+  $('send-what').textContent = validate(workout).length
+    ? 'Das Training hat noch Fehler. Sie stehen im Baukasten über den Blöcken.'
+    : `${workout.name} · ${formatDuration(totalSeconds(workout))}`;
   $('send').textContent = link ? 'Änderungen speichern' : 'Training senden';
   $('send-copy').hidden = !link;
   $('linked').textContent = link?.date
@@ -144,9 +149,10 @@ function row(event) {
 }
 
 function editEvent(event, workout) {
-  loadWorkout(workout, `„${event.name}“ aus dem Kalender geladen. Speichere deine Änderungen unten.`);
+  loadWorkout(workout, `„${event.name}“ aus dem Kalender geladen. Speichere deine Änderungen danach im Bereich „In den Kalender senden“.`);
   $('date').value = plan.eventDate(event);
   show('send-message', '');
+  showTab('training', { top: true });
   $('builder').scrollIntoView();
   $('name').focus({ preventScroll: true });
 }

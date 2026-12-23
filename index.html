@@ -2,20 +2,24 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://intervals.icu; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src https://intervals.icu; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Trainings-Baukasten</title>
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#f4f4fa">
+  <meta name="apple-mobile-web-app-title" content="Baukasten">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script type="module" src="js/app.js"></script>
 </head>
-<body>
+<body data-tab="training">
   <main>
     <header>
       <h1>Trainings-Baukasten</h1>
-      <label class="theme"><span>Ansicht</span>
+      <label class="theme" data-view="more"><span>Ansicht</span>
         <select id="theme" autocomplete="off">
           <option value="auto">Automatisch</option>
           <option value="light">Hell</option>
@@ -38,7 +42,7 @@
       <p id="login-message" class="message" role="status"></p>
     </section>
 
-    <section id="builder">
+    <section id="builder" data-view="training">
       <div class="head">
         <h2>Training</h2>
         <div class="row">
@@ -102,7 +106,7 @@
       </div>
     </section>
 
-    <section id="carbs-section">
+    <section id="carbs-section" data-view="carbs">
       <h2>Kohlenhydrate unterwegs</h2>
       <dl class="stats">
         <div><dt>Empfehlung</dt><dd id="carbs-recommended"></dd></div>
@@ -119,8 +123,9 @@
       <p class="note">Allgemeine Richtwerte nach Dauer und Intensität, keine medizinische Beratung.</p>
     </section>
 
-    <section id="send-section" hidden>
+    <section id="send-section" data-view="calendar" hidden>
       <h2>In den Kalender senden</h2>
+      <p id="send-what"></p>
       <p id="linked" class="note"></p>
       <form id="send-form">
         <label for="date">Datum</label>
@@ -133,7 +138,7 @@
       <p id="send-message" class="message" role="status"></p>
     </section>
 
-    <section id="calendar" hidden>
+    <section id="calendar" data-view="calendar" hidden>
       <div class="head">
         <h2>Geplante Trainings</h2>
         <button id="calendar-refresh" type="button" class="small">Aktualisieren</button>
@@ -144,7 +149,7 @@
       <p id="calendar-empty" class="note">Noch keine geplanten Trainings.</p>
     </section>
 
-    <section id="connected" hidden>
+    <section id="connected" data-view="more" hidden>
       <details id="settings">
         <summary>Verbindung und Werte aus Intervals.icu</summary>
         <ul id="checks"></ul>
@@ -155,6 +160,14 @@
         <p id="connected-message" class="message" role="status"></p>
       </details>
     </section>
+    <button id="install" type="button" class="secondary" data-view="more" hidden>App installieren</button>
   </main>
+
+  <nav id="tabs" aria-label="Bereiche">
+    <button type="button" data-tab="training" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6M9 20V9M14 20V4M19 20v-9"/></svg>Training</button>
+    <button type="button" data-tab="carbs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3zM8 12h8"/></svg>Verpflegung</button>
+    <button type="button" data-tab="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Kalender</button>
+    <button type="button" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Mehr</button>
+  </nav>
 </body>
 </html>

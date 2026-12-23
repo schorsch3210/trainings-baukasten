@@ -5,6 +5,7 @@ import { initCalendar, refreshCalendar, setCalendarRide, updateSendArea } from '
 import { initLibrary, refreshLibrary, setLibraryRide, updateLibrary } from './library-ui.js';
 import { initCarbs, setCarbsRide, updateCarbs } from './carbs-ui.js';
 import { getKey, h, run, show } from './dom.js';
+import { initShell } from './shell.js';
 import { checkSetup, rideSettings } from './workout.js';
 
 const $ = (id) => document.getElementById(id);
@@ -57,6 +58,7 @@ initBuilder(() => { updateSendArea(); updateLibrary(); updateCarbs(); });
 initCalendar();
 initLibrary();
 initCarbs();
+initShell();
 const saved = getKey();
 if (saved) {
   // Das Eingabefeld erscheint nur, wenn die gespeicherte Verbindung nicht klappt.
