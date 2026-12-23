@@ -102,6 +102,23 @@
       </div>
     </section>
 
+    <section id="carbs-section">
+      <h2>Kohlenhydrate unterwegs</h2>
+      <dl class="stats">
+        <div><dt>Empfehlung</dt><dd id="carbs-recommended"></dd></div>
+        <div><dt>Gesamtmenge</dt><dd id="carbs-total"></dd></div>
+      </dl>
+      <label class="field" for="carbs"><span>Eigener Wert (freiwillig)</span></label>
+      <span class="input carbs-input"><input id="carbs" type="text" inputmode="numeric" maxlength="5" autocomplete="off"><span class="unit">g/h</span></span>
+      <div id="carbs-schedule">
+        <h3>Zeitplan</h3>
+        <ol id="carbs-times"></ol>
+        <label class="check"><input id="carbs-in-text" type="checkbox"> Zeitplan beim Senden in die Trainingsbeschreibung schreiben</label>
+      </div>
+      <p id="carbs-advice" class="note"></p>
+      <p class="note">Allgemeine Richtwerte nach Dauer und Intensität, keine medizinische Beratung.</p>
+    </section>
+
     <section id="send-section" hidden>
       <h2>In den Kalender senden</h2>
       <p id="linked" class="note"></p>

@@ -1,6 +1,7 @@
 // Verbindung zwischen Trainings im Baukasten und Einträgen im Kalender: reine Logik.
 // Jedes Training hat eine eindeutige Kennung (uid). Damit erkennt die App ihre eigenen
 // Einträge wieder und ändert sie, statt sie doppelt anzulegen.
+import { withoutCarbText } from './carbs.js';
 import { ramp, rampToSteps, repeat, toEvent, toText, validate } from './model.js';
 
 const PREFIX = 'baukasten-';
@@ -22,7 +23,13 @@ export function formatDate(iso) {
   return new Date(y, m - 1, d).toLocaleDateString('de-CH', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-export const createBody = (workout, date) => ({ ...toEvent(workout, date), uid: workout.uid, external_id: workout.uid });
+// carbs: { perHour, text }, der Text kommt unter die Blöcke in die Beschreibung.
+export function createBody(workout, date, { perHour, text } = {}) {
+  const event = toEvent(workout, date);
+  if (text) event.description += `\n\n${text}`;
+  if (perHour !== undefined) event.carbs_per_hour = Math.round(perHour);
+  return { ...event, uid: workout.uid, external_id: workout.uid };
+}
 
 export const moveBody = (event, date) => ({
   category: 'WORKOUT',
@@ -61,7 +68,7 @@ export function syncLinks(links, events) {
 
 const LINE = /^- (?:([^\d]+?) )?(?:(\d+)m(\d+)?|(\d+)s) (\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?(w|% LTHR|%)(?: (\d+)(?:-(\d+))?rpm)?$/;
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const clean = (text = '') => text.replace(/\r/g, '').split('\n').map((l) => l.trim()).join('\n').trim();
+const clean = (text) => withoutCarbText((text ?? '').replace(/\r/g, '').split('\n').map((l) => l.trim()).join('\n').trim());
 
 // Rampen stehen im Text als einzelne Stufen. Hier werden sie wieder zu einer Rampe.
 function findRamps(blocks) {
@@ -144,6 +151,6 @@ export function restoreWorkout(event, links) {
   if (stored && toText(stored) === clean(event.description)) return { ...stored, name: event.name, uid };
   const parsed = parseText(event.description);
   if (!parsed) return null;
-  const workout = { name: event.name, ...parsed, uid };
+  const workout = { name: event.name, ...parsed, uid, ...(event.carbs_per_hour > 0 && { carbs: event.carbs_per_hour }) };
   return validate(workout).length ? null : workout;
 }

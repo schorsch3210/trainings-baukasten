@@ -1,5 +1,6 @@
 // Kalender: Training senden, eigene Einträge auflisten, ändern, verschieben und löschen.
 import * as api from './api.js';
+import { carbsForEvent } from './carbs-ui.js';
 import { getWorkout, loadWorkout, renewUid } from './builder.js';
 import { getKey, h, run, show } from './dom.js';
 import { formatDuration } from './edit.js';
@@ -37,16 +38,17 @@ const pushErrorText = (event) => [event.push_errors ?? []].flat().map((x) => [x.
 // --- Senden -----------------------------------------------------------------
 
 async function save(workout, date) {
+  const full = plan.createBody(workout, date, carbsForEvent(workout, ride.ftp));
   const link = links[workout.uid];
   if (link) {
     try {
-      const { uid, external_id, ...body } = plan.createBody(workout, date);
+      const { uid, external_id, ...body } = full;
       return { event: await api.updateEvent(getKey(), link.eventId, body), text: 'Eintrag geändert' };
     } catch (e) {
       if (e.status !== 404) throw e; // Eintrag wurde in Intervals.icu gelöscht: neu anlegen
     }
   }
-  return { event: await api.createEvent(getKey(), plan.createBody(workout, date)), text: 'Training gespeichert' };
+  return { event: await api.createEvent(getKey(), full), text: 'Training gespeichert' };
 }
 
 async function send() {
@@ -123,6 +125,7 @@ function row(event) {
     event.moving_time && formatDuration(event.moving_time),
     event.icu_training_load && `${event.icu_training_load} TSS`,
     event.target === 'HR' ? 'nach Puls' : 'nach Watt',
+    event.carbs_per_hour > 0 && `${event.carbs_per_hour} g Kohlenhydrate/h`,
   ].filter(Boolean).join(' · ');
   const button = (label, action, props) => h('button', { type: 'button', class: 'small', onclick: (e) => action(e.currentTarget), ...props }, label);
 

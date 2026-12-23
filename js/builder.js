@@ -41,6 +41,12 @@ export function setLibraryId(uid, libraryId) {
   onChange();
 }
 
+// Eigener Wert in Gramm pro Stunde, undefined heisst: Empfehlung verwenden.
+export function setCarbs(carbs) {
+  const { carbs: old, ...rest } = workout;
+  change(carbs === undefined ? rest : { ...rest, carbs }, { key: 'carbs' });
+}
+
 export function setRide(value) {
   ride = value;
   render();

@@ -3,7 +3,7 @@
 Stand: 23.12.2026. Schritt 1: Übertragung zum Wahoo klappt, Fahrt auf dem Kickr noch offen.
 Schritt 2: Trainingsmodell gebaut. Schritt 3: Baukasten gebaut.
 Schritt 4: Vorlagen gebaut. Schritt 5: Kalender gebaut, echter Test noch offen.
-Schritt 6: Eigene Trainings gebaut, echter Test noch offen.
+Schritt 6: Eigene Trainings gebaut, echter Test noch offen. Schritt 7: Kohlenhydrate gebaut.
 
 ## Ziel
 
@@ -74,7 +74,10 @@ Jeder Schritt endet mit einem Test und einem Commit.
 - [ ] **Kalender mit echtem Konto:** Senden, ändern, verschieben und löschen. Kommt die Änderung auch auf dem ROAM an?
 - [ ] **Eigene Trainings mit echtem Konto:** Speichern, laden, ändern und löschen. In Intervals.icu
   liegen sie im Ordner „Trainings-Baukasten“ (nicht umbenennen, sonst findet die App ihn nicht).
-  Ob sie am Handy erscheinen, zeigt sich nach Schritt 8.
+  Ob sie am Handy erscheinen, zeigt sich nach Schritt 8. Bleibt ein eigener Kohlenhydrat-Wert erhalten,
+  und verschwindet er wieder, wenn man ihn löscht?
+- [ ] **Zeitplan in der Beschreibung:** Einmal mit Häkchen senden. Stimmen Blöcke und Dauer in
+  Intervals.icu weiterhin, und ist der Text dort oder auf dem ROAM lesbar?
 
 Spätestens vor Schritt 8 (Veröffentlichen) erledigen.
 
@@ -93,14 +96,16 @@ Spätestens vor Schritt 8 (Veröffentlichen) erledigen.
 
 ## Kohlenhydrate: Startwerte
 
-| Dauer | Richtwert |
-|---|---|
-| unter 60 min | nicht nötig |
-| 60 bis 90 min | ca. 30 g/h |
-| 90 min bis 3 h | 45 bis 60 g/h |
-| über 3 h | bis 90 g/h, mit Glukose und Fruktose |
+| Dauer | locker (unter 72 %) | mittel | hart (ab 82 %) |
+|---|---|---|---|
+| unter 60 min | nicht nötig | nicht nötig | nicht nötig |
+| 60 bis 90 min | 20 g/h | 30 g/h | 40 g/h |
+| 90 min bis 2,5 h | 30 g/h | 45 g/h | 60 g/h |
+| 2,5 bis 3 h | 45 g/h | 60 g/h | 60 g/h |
+| über 3 h | 60 g/h | 75 g/h | 90 g/h |
 
-Bei lockeren Einheiten eher weniger. Hohe Mengen langsam steigern.
+Die Prozentzahl ist die Intensität aus dem Baukasten. Reine Erholung unter 90 min: nichts.
+Über 60 g/h nur mit Glukose und Fruktose, hohe Mengen langsam steigern.
 Das sind allgemeine Richtwerte und keine medizinische Beratung.
 
 ## Offene Punkte und Risiken

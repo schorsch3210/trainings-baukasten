@@ -12,7 +12,7 @@ export const findFolder = (folders) => (folders ?? [])
 
 export function libraryBody(workout, folderId) {
   const { type, name, target, description } = toEvent(workout, '');
-  return { folder_id: folderId, type, name, target, description };
+  return { folder_id: folderId, type, name, target, description, carbs_per_hour: workout.carbs === undefined ? null : Math.round(workout.carbs) };
 }
 
 // Macht aus einem Bibliothekseintrag ein Training für den Baukasten. Es bekommt eine neue uid,
@@ -21,6 +21,7 @@ export function fromLibrary(entry) {
   const parsed = parseText(entry.description ?? '');
   if (!parsed) return null;
   const workout = { name: entry.name ?? '', ...parsed, uid: newUid(), libraryId: entry.id };
+  if (Number.isFinite(entry.carbs_per_hour)) workout.carbs = entry.carbs_per_hour;
   return validate(workout).length ? null : workout;
 }
 

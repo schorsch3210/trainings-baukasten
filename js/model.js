@@ -1,6 +1,6 @@
 // Trainingsmodell: reine Logik ohne Oberfläche.
 //
-// Training:     { name, target: 'POWER' | 'HR', unit: '%' | 'W', blocks: [...] }
+// Training:     { name, target: 'POWER' | 'HR', unit: '%' | 'W', blocks: [...], carbs?: Gramm pro Stunde }
 // Block:        { type: 'step', seconds, low, high, cadence?: { low, high }, label? }
 // Rampe:        { type: 'ramp', seconds, from, to, cadence?, label? }
 // Wiederholung: { type: 'repeat', times, blocks: [...] }  (höchstens zwei Ebenen)
@@ -47,6 +47,7 @@ export function validate(workout) {
   };
 
   if (!workout.name?.trim()) errors.push('Das Training braucht einen Namen.');
+  if (workout.carbs !== undefined && !between(workout.carbs, 0, 120)) errors.push('Die Kohlenhydrate müssen zwischen 0 und 120 g pro Stunde liegen.');
   if (!workout.blocks.length) errors.push('Das Training enthält noch keine Blöcke.');
   workout.blocks.forEach((b, i) => check(b, `Block ${i + 1}`, 0));
   if (!errors.length && totalSeconds(workout) > MAX_SECONDS) errors.push('Das Training ist länger als 12 Stunden.');

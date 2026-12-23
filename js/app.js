@@ -3,6 +3,7 @@ import * as api from './api.js';
 import { initBuilder, setRide } from './builder.js';
 import { initCalendar, refreshCalendar, setCalendarRide, updateSendArea } from './calendar.js';
 import { initLibrary, refreshLibrary, setLibraryRide, updateLibrary } from './library-ui.js';
+import { initCarbs, setCarbsRide, updateCarbs } from './carbs-ui.js';
 import { getKey, h, run, show } from './dom.js';
 import { checkSetup, rideSettings } from './workout.js';
 
@@ -12,6 +13,7 @@ function setConnection(ride) {
   setRide(ride);
   setCalendarRide(ride);
   setLibraryRide(ride);
+  setCarbsRide(ride);
   $('login').hidden = Boolean(ride);
   for (const id of ['connected', 'send-section', 'calendar']) $(id).hidden = !ride;
 }
@@ -51,9 +53,10 @@ $('logout').addEventListener('click', () => {
   setConnection(null);
 });
 
-initBuilder(() => { updateSendArea(); updateLibrary(); });
+initBuilder(() => { updateSendArea(); updateLibrary(); updateCarbs(); });
 initCalendar();
 initLibrary();
+initCarbs();
 const saved = getKey();
 if (saved) {
   // Das Eingabefeld erscheint nur, wenn die gespeicherte Verbindung nicht klappt.
