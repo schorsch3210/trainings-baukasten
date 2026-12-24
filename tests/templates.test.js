@@ -47,3 +47,12 @@ test('Grundlage dauert genau so lange wie angegeben, Namen sind eindeutig', () =
   assert.deepEqual(base.map((x) => totalSeconds(x.w) / 60), [60, 90, 120, 180]);
   assert.equal(new Set(list.map((x) => x.w.name)).size, list.length);
 });
+
+test('nach Watt haben alle Vorlagen feste Werte statt Bereiche', () => {
+  for (const steering of [{ target: 'POWER', unit: '%' }, { target: 'POWER', unit: 'W', ftp: 213 }]) {
+    for (const { w } of all(steering)) {
+      const steps = (blocks) => blocks.flatMap((b) => (b.type === 'repeat' ? steps(b.blocks) : b.type === 'step' ? [b] : []));
+      assert.ok(steps(w.blocks).every((s) => s.low === s.high), w.name);
+    }
+  }
+});

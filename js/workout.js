@@ -39,7 +39,7 @@ export const START_WORKOUT = {
   blocks: [
     ramp(300, 40, 70, { label: 'Einfahren' }),
     repeat(2, repeat(3, step(30, 110), step(30, 50)), step(120, 50, 50, { label: 'Pause' })),
-    step(180, 75, 80, { cadence: { low: 85, high: 95 }, label: 'Tempo' }),
+    step(180, 80, 80, { cadence: { low: 85, high: 95 }, label: 'Tempo' }),
     step(180, 45, 45, { label: 'Ausfahren' }),
   ],
 };
