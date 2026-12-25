@@ -24,7 +24,7 @@ Aufbau: `js/model.js` (Training, Prüfung, Textformat), `js/edit.js` (Bearbeiten
 `js/templates.js` (Vorlagen), `js/builder.js` und `js/profile.js` (Oberfläche, Grafik), `js/plan.js` und `js/calendar.js` (Kalender),
 `js/library.js` und `js/library-ui.js` (Eigene Trainings, Ordner „Trainings-Baukasten“ in Intervals.icu),
 `js/carbs.js` und `js/carbs-ui.js` (Kohlenhydrate), `js/app.js` (Verbindung), `js/theme.js` (Design und Ansicht hell/dunkel), `js/shell.js` (untere Leiste
-am Handy, Installation), `sw.js` (Start ohne Internet; neue Dateien dort in `FILES` eintragen, ein Test prüft das). Jedes Training hat eine `uid`, über die Kalendereinträge wiedererkannt werden.
+am Handy, Installation), `js/install.js` (merkt sich das Installationsangebot des Browsers früh genug), `sw.js` (Start ohne Internet; neue Dateien dort in `FILES` eintragen, ein Test prüft das). Jedes Training hat eine `uid`, über die Kalendereinträge wiedererkannt werden.
 Zwei Designs, wählbar unter „Mehr“: „Klassisch“ (`css/style.css`, Grundlage für beide) und „Glas“
 (`css/glass.css`, nur Ergänzungen unter `[data-design=glass]`, Standard). Beide bei Änderungen prüfen.
 Herkunft von Fotos und Schrift: `LIZENZEN.md`. Copyright der App (keine offene Lizenz, Wunsch des Nutzers): `COPYRIGHT.md`.
