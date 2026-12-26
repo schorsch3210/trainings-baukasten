@@ -2,7 +2,7 @@
 
 © 2026 schorsch3210. Alle Rechte vorbehalten.
 
-- **Erlaubt:** die App unter https://schorsch3210.github.io/trainings-baukasten/ kostenlos benutzen
+- **Erlaubt:** die App unter https://schorsch3210.github.io/workout-planer/ kostenlos benutzen
   und die Adresse weitergeben.
 - **Nur mit Erlaubnis:** den Code oder Teile davon kopieren, verändern, unter eigenem Namen
   veröffentlichen oder verkaufen. Rechte, die sich aus dem Gesetz oder den Nutzungsbedingungen

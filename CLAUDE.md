@@ -1,6 +1,6 @@
 # Workout-Planer für Intervals.icu und Wahoo
 
-Früher „Trainings-Baukasten“. Repository, Internetadresse, der Ordner „Trainings-Baukasten“ in Intervals.icu
+Früher „Trainings-Baukasten“, auf GitHub am 26.12.2026 umbenannt. Der Ordner „Trainings-Baukasten“ in Intervals.icu
 und die Kennung `baukasten-` behalten den alten Namen, sonst gehen gespeicherte Trainings verloren.
 
 Web-App zum Zusammenstellen von Radtrainings für den Smarttrainer. Trainings gehen in den
@@ -61,4 +61,4 @@ deshalb die Zone immer auch als Text zeigen.
 - App starten: Doppelklick auf `start.bat` oder `node scripts/server.mjs`, dann http://localhost:5173
 - Tests: `node --test`
 - Veröffentlichen: `git push`. GitHub Pages stellt `main` nach etwa einer Minute online:
-  https://schorsch3210.github.io/trainings-baukasten/
+  https://schorsch3210.github.io/workout-planer/
